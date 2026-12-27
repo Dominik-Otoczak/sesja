@@ -3,8 +3,8 @@
 Chromium, 360×740. 2026-12-27. Nie sprawdzano na fizycznym telefonie ani w Safari.
 
 - OK: start: przedmioty i plan (28.12 → 2.02 = 36 dni)
-- OK: każdy dział ma zadania (55 działów, 382 zadań)
-- OK: 572 ekranów: brak poziomego przewijania, błędów KaTeX i pustych wartości
+- OK: każdy dział ma zadania (55 działów, 622 zadań)
+- OK: 812 ekranów: brak poziomego przewijania, błędów KaTeX i pustych wartości
 - OK: każda wzorcowa odpowiedź przyjęta w interfejsie
 - OK: rozwiązanie ukryte przed próbą
 - OK: zły znak odrzucony
@@ -27,7 +27,7 @@ Chromium, 360×740. 2026-12-27. Nie sprawdzano na fizycznym telefonie ani w Safa
 - OK: próba alg: 10 zadań, 10 pkt (10 zad., 0/10)
 - OK: próba prog: 3 zadań, 3 pkt (3 zad., 1,5/3)
 - OK: próba tel: 10 zadań, 10 pkt (10 zad., 0/10)
-- OK: próba ti: 15 zadań, 15 pkt (15 zad., 1/15)
+- OK: próba ti: 15 zadań, 15 pkt (15 zad., 0/15)
 - OK: próba mier: 11 zadań, 20 pkt (11 zad., 0/20)
 - OK: szukanie bez polskich znaków i z nimi
 - OK: szukanie bez wyników

@@ -16,9 +16,9 @@ const wyn = []; const t = (n, ok, i = '') => { wyn.push([n, !!ok, i]); console.l
   const PR = ['prog', 'alg', 'an', 'tel', 'ti', 'mier'];
   t('każdy dział ma zadania', await s.evaluate(() => BAZA.przedmioty.every(p => p.dzialy.every(d => BAZA.dzialy[d[0]] && BAZA.dzialy[d[0]].zadania.length))), `${dz.length} działów, ${ids.length} zadań`);
   const ekrany = ['', '#/szukaj', '#/mix', '#/slabe', ...PR.map(p => '#/teoria/' + p), '#/powtorki', '#/proby', '#/profil', ...PR.map(p => '#/przedmiot/' + p), ...PR.map(p => '#/proba/' + p), ...dz.map(d => '#/dzial/' + d), ...dz.map(d => '#/lekcja/' + d + '/1'), ...dz.map(d => '#/sprawdzian/' + d), ...ids.map(i => '#/zadanie/' + i)], szer = [], zleOdp = [];
-  // Ekrany dzielone na 4 karty; każda wzorcowa odpowiedź wpisywana przez interfejs
-  await Promise.all([0, 1, 2, 3].map(async w => { const q = await nowa(); await q.goto(U);
-    for (let k = w; k < ekrany.length; k += 4) { const h = ekrany[k]; await q.evaluate(h => { location.hash = h || '#/'; }, h); await q.waitForFunction(h => location.hash === (h || '#/'), h); await q.waitForTimeout(20);
+  // Ekrany dzielone na 6 kart; każda wzorcowa odpowiedź wpisywana przez interfejs
+  await Promise.all([0, 1, 2, 3, 4, 5].map(async w => { const q = await nowa(); await q.goto(U);
+    for (let k = w; k < ekrany.length; k += 6) { const h = ekrany[k]; await q.evaluate(h => { location.hash = h || '#/'; }, h); await q.waitForFunction(h => location.hash === (h || '#/'), h); await q.waitForTimeout(20);
       if (h.includes('zadanie')) { const z = wzorce[h.split('/')[2]]; if (z.wsk) await q.click('#wsk');
         if (z.kod) { await q.click('#kartka'); await q.evaluate(() => document.querySelectorAll('details').forEach(d => d.open = true)); }
         else { if (z.dobre) for (const o of z.dobre) await q.check(`#wpis input[value="${o}"]`); else await q.fill('#wpis', z.odp); await q.click('#sprawdz');

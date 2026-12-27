@@ -12,6 +12,7 @@ Podgląd: `python3 -m http.server`, potem http://localhost:8000.
 ## Gdzie co jest
 - `data/`: przedmioty, teoria i zadania. Lista działów jest w `przedmioty.js`.
 - `js/app.js`: ekrany. `js/wyrazenia.js`: sprawdzanie wyników. `js/postep.js`: zapis postępu.
+- `tools/generuj.py`: tworzy `data/warianty.js`, czyli dodatkowe zadania z algebry i analizy.
 - `css/app.css`: wygląd. `android/`: opakowanie do APK. `raporty/`: wyniki testów.
 
 ## Zasady dla zadań

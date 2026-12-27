@@ -14,6 +14,6 @@ Uwaga: emulator działał bez akceleracji i jego WebView padał nawet na jednoli
 W emulatorze pominięto test sumy kontrolnej silnika V8. APK nie był w tym celu zmieniany.
 Nie sprawdzono na fizycznym telefonie.
 
-Wersja 3.0 (2026-12-27): podpis v2 i v3 poprawny, zawartość zgodna z aktualną wersją strony.
+Wersje 3.0 i 3.1 (2026-12-27): podpis v2 i v3 poprawny, zawartość zgodna z aktualną wersją strony.
 Nowy klucz podpisu: wersję 2.0 trzeba odinstalować, wcześniej eksportując postęp.
-Nie uruchamiano jej na emulatorze ani telefonie.
+Nie uruchamiano ich na emulatorze ani telefonie.
