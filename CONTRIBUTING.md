@@ -1,6 +1,6 @@
 # Jak pomóc
 
-**Znalazłeś błąd w zadaniu?** Załóż Issue: treść zadania, co jest źle i jaki wynik jest poprawny. Kodu nie trzeba znać.
+**Znalazłeś błąd w zadaniu?** Pod rozwiązaniem w aplikacji kliknij „Zgłoś błąd w tym zadaniu” albo załóż Issue: treść zadania, co jest źle i jaki wynik jest poprawny. Kodu nie trzeba znać.
 
 **Chcesz zmienić coś samodzielnie:**
 1. Zrób fork, a w nim zmiany na osobnej gałęzi.
@@ -34,4 +34,4 @@ Najprościej skopiować podobne zadanie z tego samego działu i je zmienić.
 Te same testy uruchamiają się przy każdym Pull Requeście.
 
 ## APK
-`bash tools/buduj_apk.sh NUMER NAZWA`. Skrypt tworzy własny klucz podpisu, więc taki APK nie zaktualizuje aplikacji od autora. Oficjalne wydania buduje autor.
+`HASLO=twoje-haslo bash tools/buduj_apk.sh NUMER NAZWA`. Skrypt tworzy własny klucz podpisu, więc taki APK nie zaktualizuje aplikacji od autora. Oficjalne wydania buduje autor.

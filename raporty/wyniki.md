@@ -13,6 +13,7 @@ Data: 2026-12-27. `tools/weryfikuj.py`, sympy 1.14.0.
 | alg-zesp-04 | sympy | 0/2 | OK |
 | alg-zesp-05 | sympy | 2/2 | OK |
 | alg-zesp-06 | sympy | 3/3 | OK |
+| alg-zesp-07 | sympy | 1/3 | OK |
 | alg-wiel-01 | sympy | 1/3 | OK |
 | alg-wiel-02 | sympy | 1/3 | OK |
 | alg-wiel-03 | sympy | 0/3 | OK |
@@ -43,6 +44,8 @@ Data: 2026-12-27. `tools/weryfikuj.py`, sympy 1.14.0.
 | alg-wek-03 | sympy | 1/3 | OK |
 | alg-wek-04 | sympy | 1/2 | OK |
 | alg-wek-05 | sympy | 0/2 | OK |
+| alg-wek-06 | sympy | 1/2 | OK |
+| alg-wek-07 | sympy | 1/2 | OK |
 | alg-sfe-01 | sympy | 0/3 | OK |
 | alg-sfe-02 | sympy | 0/3 | OK |
 | alg-sfe-03 | sympy | 0/2 | OK |
@@ -54,6 +57,9 @@ Data: 2026-12-27. `tools/weryfikuj.py`, sympy 1.14.0.
 | alg-r3-05 | sympy | 2/3 | OK |
 | alg-r3-06 | sympy | 2/3 | OK |
 | alg-r3-07 | sympy | 0/2 | OK |
+| alg-r3-08 | sympy | 1/3 | OK |
+| alg-r3-09 | sympy | 1/2 | OK |
+| alg-r3-10 | sympy | 1/2 | OK |
 | an-poch-01 | sympy | 2/3 | OK |
 | an-poch-02 | sympy | 2/3 | OK |
 | an-poch-03 | sympy | 2/3 | OK |
@@ -95,6 +101,7 @@ Data: 2026-12-27. `tools/weryfikuj.py`, sympy 1.14.0.
 | an-wie-05 | sympy | 0/3 | OK |
 | an-wie-06 | sympy | 0/3 | OK |
 | an-wie-07 | sympy | 0/2 | OK |
+| an-wie-08 | sympy | 1/2 | OK |
 | an-nie-01 | sympy | 0/2 | OK |
 | an-nie-02 | sympy | 0/2 | OK |
 | an-nie-03 | sympy | 0/2 | OK |
@@ -112,6 +119,8 @@ Data: 2026-12-27. `tools/weryfikuj.py`, sympy 1.14.0.
 | an-ozn-06 | sympy | 0/3 | OK |
 | an-ozn-07 | sympy | 0/2 | OK |
 | an-ozn-08 | sympy | 0/2 | OK |
+| an-ozn-09 | sympy | 1/3 | OK |
+| an-ozn-10 | sympy | 1/2 | OK |
 | an-wlk-01 | sympy | 0/2 | OK |
 | an-wlk-02 | sympy | 0/2 | OK |
 | an-wlk-03 | sympy | 0/3 | OK |
@@ -310,7 +319,25 @@ Data: 2026-12-27. `tools/weryfikuj.py`, sympy 1.14.0.
 | ti-pro-06 | źródło | - | OK |
 | ti-pro-07 | źródło | - | OK |
 | ti-pro-08 | źródło | - | OK |
+| tel-kod-01 | ABCD, policzone | - | OK |
+| tel-kod-02 | źródło | - | OK |
+| tel-kod-03 | ABCD, policzone | - | OK |
+| tel-kod-04 | ABCD, policzone | - | OK |
+| tel-kod-05 | ABCD, policzone | - | OK |
+| tel-kod-06 | źródło | - | OK |
+| tel-kod-07 | ABCD, policzone | - | OK |
+| tel-kod-08 | ABCD, policzone | - | OK |
+| tel-kod-09 | źródło | - | OK |
+| tel-kod-10 | ABCD, policzone | - | OK |
+| ti-neu-01 | źródło | - | OK |
+| ti-neu-02 | ABCD, policzone | - | OK |
+| ti-neu-03 | ABCD, policzone | - | OK |
+| ti-neu-04 | ABCD, policzone | - | OK |
+| ti-neu-05 | źródło | - | OK |
+| ti-neu-06 | źródło | - | OK |
+| ti-neu-07 | źródło | - | OK |
+| ti-neu-08 | ABCD, policzone | - | OK |
 
-Razem: 306, błędnych: 0. Policzone w sympy: 155. Pytania ABCD bez obliczeń: 146, ich klucz opiera się na źródle z opisu działu. Zapisy LaTeX: 5.
+Razem: 333, błędnych: 0. Policzone w sympy: 175. Pytania ABCD bez obliczeń: 153, ich klucz opiera się na źródle z opisu działu. Zapisy LaTeX: 5.
 
 Skrypt nie ocenia opisów, wskazówek ani kroków bez pola `spr`/`py`.

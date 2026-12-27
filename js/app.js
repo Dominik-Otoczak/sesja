@@ -19,6 +19,7 @@ const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigato
 const IKONY = {
   dom: IK('M4 11l8-7 8 7v9h-5v-6H9v6H4z'), powt: IK('M5 12a7 7 0 0 1 12-5l2 2M19 4v5h-5M19 12a7 7 0 0 1-12 5l-2-2M5 20v-5h5'),
   proba: IK('M7 3h10v18H7zM10 8h4M10 12h4M10 16h2'), profil: IK('M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-5 4-6 8-6s7 1 8 6'),
+  lupa: IK('M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5L20 20'), cel: IK('M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z'), blysk: IK('M13 3L5 14h6l-1 7 8-11h-6z'),
   ksiazka: IK('M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v13'), ptaszek: IK('M5 13l4 4L19 7'), gwiazda: IK('M12 4l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z'),
   puchar: IK('M8 4h8v6a4 4 0 0 1-8 0zM8 6H4c0 3 1 5 4 5M16 6h4c0 3-1 5-4 5M12 14v4M8 20h8'), start: IK('M8 5l11 7-11 7z'), x: IK('M6 6l12 12M18 6L6 18'), ogien: IK('M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 1-3-1-5 1-9z'), wstecz: IK('M15 5l-7 7 7 7'), zarowka: IK('M9 18h6M10 21h4M12 3a6 6 0 0 0-3 11v1h6v-1a6 6 0 0 0-3-11z')
 };
@@ -61,16 +62,44 @@ function seria() { let n = 0; const d = new Date(); d.setHours(12, 0, 0, 0); if 
 const pasek = (x, opis) => `<div class="pasek" role="img" aria-label="${esc(opis)}: ${proc(x)}"><i style="width:${proc(x)}"></i></div>`;
 const tytulZadania = z => z.nazwa ? esc(z.nazwa) : z.wzor && !z.opisowe ? wzor(z.wzor) : tekst(z.polecenie);
 
+// Słabe punkty: najpierw zadania nieumiane, potem zrobione z pomocą
+const slabe = id => Object.values(INDEKS).filter(w => (!id || w.p.id === id) && ['nie', 'prawie'].includes(ocena(w.z))).map(w => w.z);
+const najslabsze = id => losuj(slabe(id)).sort((a, b) => WAGA[ocena(a)] - WAGA[ocena(b)]).slice(0, 8);
+// Szybka piątka: po jednym zadaniu bez pisania kodu z pięciu losowych przedmiotów
+const piatka = () => losuj(BAZA.przedmioty).map(p => losuj(zadaniaPrzedmiotu(p).filter(z => rodzaj(z) !== 'kod'))[0]).filter(Boolean).slice(0, 5);
+const prosto = s => s.toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const SPIS = Object.values(INDEKS).map(w => ({ w, t: prosto([w.nazwa, w.p.nazwa, w.z.nazwa || '', w.z.polecenie, w.z.wzor || ''].join(' ')) }));
+function szukaj(q) {
+  const s = prosto(q).split(/\s+/).filter(Boolean); if (!s.length) return '<p class="pusto">Wpisz temat albo fragment treści, np. „hospital”, „palindrom”, „OSI”.</p>';
+  const ma = t => s.every(x => t.includes(x)), dz = BAZA.przedmioty.flatMap(p => p.dzialy.map(([id, n]) => ({ p, id, n }))).filter(d => ma(prosto([d.n, d.p.nazwa, ...BAZA.dzialy[d.id].teoria].join(' ')))), zad = SPIS.filter(x => ma(x.t));
+  if (!dz.length && !zad.length) return '<p class="pusto">Nic nie znalazłem. Spróbuj krótszego słowa.</p>';
+  return (dz.length ? `<h2>Działy</h2><ul class="lista">${dz.slice(0, 8).map(d => `<li><a href="#/dzial/${d.id}"><span class="wz">${esc(d.n)}</span><small>${esc(d.p.skrot)}</small></a></li>`).join('')}</ul>` : '')
+    + (zad.length ? `<h2>Zadania: ${zad.length}</h2><ul class="lista">${zad.slice(0, 40).map(({ w }) => `<li><a href="#/zadanie/${w.z.id}"><i class="st ${ocena(w.z) || ''}"></i><span class="wz">${tytulZadania(w.z)}</span><small>${esc(w.p.skrot)}</small></a></li>`).join('')}</ul>${zad.length > 40 ? '<p class="drobne">Pokazuję pierwsze 40. Dopisz słowo, żeby zawęzić.</p>' : ''}` : '');
+}
+// Ostatnie 5 tygodni nauki, od poniedziałku
+function kalendarz() {
+  const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - (d.getDay() + 6) % 7 - 28); const dzis = P.dzien(); let h = '', ile = 0;
+  for (let i = 0; i < 35; i++, d.setDate(d.getDate() + 1)) { const k = P.dzien(d), n = P.stan.dni[k] || 0; if (n) ile++;
+    h += `<i class="${k > dzis ? 'pozniej' : n >= 100 ? 'n3' : n >= 40 ? 'n2' : n ? 'n1' : ''}${k === dzis ? ' dzis' : ''}" title="${dataPl(k + 'T12:00')}: ${n} pkt"></i>`; }
+  return `<div class="kal" role="img" aria-label="Dni z nauką w ostatnich 5 tygodniach: ${ile}">${['pn', 'wt', 'śr', 'cz', 'pt', 'so', 'nd'].map(x => `<small>${x}</small>`).join('')}${h}</div>`;
+}
+// Skala ocen z zasad egzaminu z analizy i algebry
+const stopien = u => u >= 0.9 ? '5,0' : u >= 0.8 ? '4,5' : u >= 0.7 ? '4,0' : u >= 0.6 ? '3,5' : u >= 0.5 ? '3,0' : '2,0';
+const REPO = 'https://github.com/frani0k/sesja';
+const zglos = z => `<p class="zglos"><a href="${REPO}/issues/new?title=${encodeURIComponent('Błąd w zadaniu ' + z.id)}&body=${encodeURIComponent('Zadanie: ' + z.id + ' (' + INDEKS[z.id].nazwa + ')\n\nCo jest źle:\n\nJaki wynik jest poprawny:\n')}" target="_blank" rel="noopener">Zgłoś błąd w tym zadaniu</a></p>`;
+
 /* ---------- ekrany ---------- */
+let fraza = ''; // zostaje po powrocie z zadania do wyszukiwarki
 const EKRANY = {
   start() {
     const pl = plan(), s = seria(), id = KOLEJ.find(k => pl.norma[k]), n = (id && nastepna(przedmiot(id))) || KOLEJ.map(k => nastepna(przedmiot(k))).find(Boolean);
     return { nav: 'start', html: `
-      <div class="gora"><h1>Sesja</h1><span class="licznik seria${P.stan.dni[P.dzien()] ? ' dzis' : ''}" aria-label="Seria: ${s} ${odmien(s, 'dzień', 'dni', 'dni')}">${IKONY.ogien}${s}</span><span class="licznik" aria-label="Punkty: ${P.stan.xp}">${IKONY.gwiazda}${P.stan.xp}</span></div>
+      <div class="gora"><h1>Sesja</h1><span class="licznik seria${P.stan.dni[P.dzien()] ? ' dzis' : ''}" aria-label="Seria: ${s} ${odmien(s, 'dzień', 'dni', 'dni')}">${IKONY.ogien}${s}</span><span class="licznik" aria-label="Punkty: ${P.stan.xp}">${IKONY.gwiazda}${P.stan.xp}</span><a class="lupa" href="#/szukaj" aria-label="Szukaj">${IKONY.lupa}</a></div>
       <section class="plan"><div><strong>Plan na dziś</strong><span>${pl.zrobione} z ${pl.cel} zadań</span></div>${pasek(pl.cel ? pl.zrobione / pl.cel : 1, 'Plan na dziś')}</section>
       ${IOS && !IKONA ? `<section class="przypomnij" id="ios"><span><strong>Dodaj Sesję do ekranu, zanim zaczniesz</strong>W Safari kliknij Udostępnij, potem „Do ekranu początkowego”. Otwieraj ją z ikony: postęp z Safari tam nie przejdzie, a w samym Safari może zniknąć po tygodniu przerwy.</span></section>` : ''}
       ${pl.powt ? `<a class="przypomnij" href="#/powtorka">${IKONY.powt}<span><strong>Powtórka</strong>${pl.powt} ${odmien(pl.powt, 'zadanie czeka', 'zadania czekają', 'zadań czeka')}</span></a>` : ''}
       ${n ? `<a class="dalej" style="${barwa(n.p.id)}" href="#/lekcja/${n.d}/${n.k + 1}"><small>${esc(n.p.nazwa)}</small><strong>${esc(n.nazwa)}</strong><span class="guzik">Zacznij lekcję ${n.k + 1}</span></a>` : '<p class="pusto">Wszystkie lekcje zrobione. Zostały powtórki i próby.</p>'}
+      <div class="rzad skroty"><a class="guzik jasny" href="#/mix">${IKONY.blysk}Szybka piątka</a><a class="guzik jasny" href="#/slabe">${IKONY.cel}Słabe punkty</a></div>
       <h2>Przedmioty</h2><ul class="przedmioty">${poTerminie().map(p => { const g = gotowosc(p); return `<li><a style="${barwa(p.id)}" href="#/przedmiot/${p.id}"><span class="znak" aria-hidden="true">${ZNAK[p.id]}</span><span class="opis"><strong>${esc(p.nazwa)}</strong><small>${esc(ileDni(p))}</small>${pasek(g, 'Opanowanie')}</span><b>${proc(g)}</b></a></li>`; }).join('')}</ul>` };
   },
   przedmiot(id) {
@@ -80,6 +109,7 @@ const EKRANY = {
       <details class="szczegoly"><summary>Forma i zasady</summary><p>${esc(p.forma)}.</p><p>${t ? `Termin: ${dataPl(t)}, ${p.termin === t ? esc(p.terminOpis) : t.slice(11)}.` : `Termin nieznany (${esc(p.terminOpis)}). Wpiszesz go w Profilu.`}${p.poprawa ? ` II termin: ${esc(p.poprawa)}.` : ''}</p>
         ${p.arkusze ? `<p><a href="${esc(p.arkusze)}" target="_blank" rel="noopener">Prawdziwe arkusze na Drive</a>. Zostaw je na próbę od 25 stycznia.</p>` : ''}</details>
       ${p.uwaga ? `<p class="uwaga">${esc(p.uwaga)}</p>` : ''}
+      <div class="rzad skroty"><a class="guzik jasny" href="#/teoria/${id}">${IKONY.ksiazka}Cała teoria</a><a class="guzik jasny" href="#/slabe/${id}">${IKONY.cel}Słabe punkty</a></div>
       ${p.dzialy.map(([d, nazwa], i) => sciezka(d, nazwa, i, akt)).join('')}
       <a class="guzik meta" href="#/proba/${id}">Próbny egzamin</a>`,
       po: () => { const a = $('.wezel.teraz'); if (a && akt && (akt.k || akt.d !== p.dzialy[0][0])) a.scrollIntoView({ block: 'center' }); } };
@@ -94,6 +124,17 @@ const EKRANY = {
       <h2>Wszystkie zadania</h2><ul class="lista">${d.zadania.map((z, i) => `<li><a href="#/zadanie/${z.id}"><i class="st ${ocena(z) || ''}"></i><span class="wz">${tytulZadania(z)}</span><small>${i + 1}</small></a></li>`).join('')}</ul>
       <p class="drobne">${esc(d.zrodlo)}. Zadania własne.</p>` };
   },
+  teoria(id) {
+    const p = przedmiot(id); if (!p) return null;
+    return { nav: 'start', styl: barwa(id), wstecz: '#/przedmiot/' + id, tytul: 'Teoria: ' + p.skrot, html: `<p class="ekran">Wzory, metody i pułapki ze wszystkich działów. Możesz je wydrukować albo zapisać jako PDF.</p><button class="guzik jasny szeroki ekran" id="drukuj">Drukuj</button>
+      ${p.dzialy.map(([d, nazwa]) => { const x = BAZA.dzialy[d]; return `<section class="skrot"><h2><a href="#/dzial/${d}">${esc(nazwa)}</a></h2>${x.teoria.map(t => `<div class="fiszka tresc">${tekst(t)}</div>`).join('')}${x.metody.map(m => `<h3>${esc(m.nazwa)}</h3><ol class="kroki">${m.kroki.map(k => `<li><div>${tekst(k)}</div></li>`).join('')}</ol>`).join('')}${x.pulapki.length ? `<h3>Pułapki</h3><ul class="pulapki">${x.pulapki.map(k => `<li><div>${tekst(k)}</div></li>`).join('')}</ul>` : ''}</section>`; }).join('')}`,
+      po: () => { $('#drukuj').onclick = () => window.print(); } };
+  },
+  szukaj() { return { nav: 'start', wstecz: '#/', tytul: 'Szukaj', html: `<input id="fraza" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Czego szukasz" placeholder="Temat lub treść zadania"><div id="wyniki" aria-live="polite">${szukaj('')}</div>`,
+    po: () => { const f = $('#fraza'); f.value = fraza; const o = () => { fraza = f.value; $('#wyniki').innerHTML = szukaj(fraza); }; f.oninput = o; if (fraza) o(); else f.focus(); } }; },
+  mix() { return sesja(piatka(), '#/', null, 'Piątka zrobiona'); },
+  slabe(id) { const p = id && przedmiot(id), t = najslabsze(p && id), w = p ? '#/przedmiot/' + id : '#/';
+    return t.length ? sesja(t, w, null, 'Słabe punkty przećwiczone') : { nav: 'start', styl: p ? barwa(id) : '', wstecz: w, tytul: 'Słabe punkty', html: '<p class="pusto">Na razie nie ma czego poprawiać. Trafią tu zadania zrobione źle albo z podpowiedzią.</p>' }; },
   lekcja(d, nr) { const l = BAZA.dzialy[d] && lekcje(d)[nr - 1]; return l ? sesja(l, '#/przedmiot/' + BAZA.dzialy[d].przedmiot, { d, k: +nr }) : null; },
   sprawdzian(d) { const z = zadaniaDzialu(d); return z.length ? sesja(losuj(z).slice(0, 5), '#/przedmiot/' + BAZA.dzialy[d].przedmiot, null, 'Sprawdzian zaliczony') : null; },
   zadanie(id) { const w = INDEKS[id]; return w ? sesja([w.z], '#/dzial/' + w.dzial) : null; },
@@ -114,11 +155,14 @@ const EKRANY = {
     const s = seria(), zr = Object.values(P.stan.zadania);
     return { nav: 'profil', tytul: 'Profil', html: `
       <section class="naglowek zwykly"><div class="duze"><b>${s}</b><span>${odmien(s, 'dzień', 'dni', 'dni')} z rzędu</span></div><div class="duze"><b>${P.stan.xp}</b><span>${odmien(P.stan.xp, 'punkt', 'punkty', 'punktów')}</span></div><div class="duze"><b>${zr.length}</b><span>z ${Object.keys(INDEKS).length} zadań</span></div></section>
+      <h2>Ostatnie 5 tygodni</h2>${kalendarz()}
+      ${(t => t.length ? `<h2>Najsłabsze działy</h2><ul class="lista">${t.map(x => `<li><a href="#/dzial/${x.d}"><span class="wz">${esc(x.n)}</span><b>${proc(x.g)}</b></a></li>`).join('')}</ul>` : '')(BAZA.przedmioty.flatMap(p => p.dzialy.map(([d, n]) => ({ d, n, g: poziom(zadaniaDzialu(d)), r: zadaniaDzialu(d).some(ocena) }))).filter(x => x.r && x.g < 1).sort((a, b) => a.g - b.g).slice(0, 3))}
       <h2>Wygląd</h2><div class="wybor" role="group" aria-label="Motyw">${['auto', 'jasny', 'ciemny'].map(m => `<button data-motyw="${m}" aria-pressed="${P.stan.motyw === m}">${m[0].toUpperCase() + m.slice(1)}</button>`).join('')}</div>
       <h2>Terminy do uzupełnienia</h2>${BAZA.przedmioty.filter(p => !p.termin).map(p => `<label class="pole-t">${esc(p.nazwa)}<input type="datetime-local" data-termin="${p.id}" value="${esc(P.stan.terminy[p.id] || '')}"></label>`).join('')}
       <p class="drobne">Bez daty plan zakłada 20 stycznia. To założenie, a nie informacja z uczelni.</p>
       <h2>Kopia postępu</h2><p>Postęp jest zapisany tylko na tym urządzeniu. Raz w tygodniu zapisz go do pliku.</p>
-      <div class="rzad"><button class="guzik jasny" id="eksport">Eksportuj</button><label class="guzik jasny">Importuj<input id="import" type="file" accept=".json,application/json"></label></div><p id="info" role="status"></p>` };
+      <div class="rzad"><button class="guzik jasny" id="eksport">Eksportuj</button><label class="guzik jasny">Importuj<input id="import" type="file" accept=".json,application/json"></label></div><p id="info" role="status"></p>
+      <h2>O aplikacji</h2><p>Zadania są własne i mogą zawierać błędy. Kod i zgłoszenia są na <a href="${REPO}" target="_blank" rel="noopener">GitHubie</a>. Aplikacja nie zbiera żadnych danych.</p>` };
   }
 };
 EKRANY.ustawienia = EKRANY.profil;
@@ -184,7 +228,7 @@ function rozwiazanie(z, wybor) {
   if (z.odpTex) h += `<div class="wynik"><small>Wynik</small><span class="blok">${wzor(z.odpTex, true)}</span></div>`;
   if (z.testy) h += testy(z.testy);
   if (z.main) h += `<details><summary>Program do sprawdzenia Twojej funkcji</summary><p>Wklej do edytora swoją funkcję, a pod nią ten program.</p>${kod(z.main)}</details>`;
-  return h + '</div>';
+  return h + zglos(z) + '</div>';
 }
 
 /* ---------- lekcja: jedno zadanie na ekran ---------- */
@@ -276,15 +320,19 @@ function ekranProby(p) {
 function arkusz(p) {
   const zad = losuj(zestaw(p)).slice(0, docelowo(p)).map(g => ({ z: losuj(g.zadania)[0], pkt: g.pkt })), min = czas(p), koniec = Date.now() + (min || 0) * 6e4, el = $('#proba');
   pisze = true; $('#nav').hidden = true;
-  el.innerHTML = `<p id="zegar" role="timer">Bez limitu czasu</p><form id="arkusz">${zad.map(({ z, pkt }, i) => `<fieldset class="kartka"><legend>Zadanie ${i + 1} · ${pkt} pkt</legend>${trescZadania(z)}${pole('w' + i, z)}</fieldset>`).join('')}<button class="guzik szeroki">Zakończ i sprawdź</button></form>`;
+  el.innerHTML = `<div id="pasekProby"><p><span id="zegar" role="timer">Bez limitu czasu</span><span id="ileOdp"></span></p><div class="numery">${zad.map((_, i) => `<button type="button" data-do="${i}" aria-label="Przejdź do zadania ${i + 1}">${i + 1}</button>`).join('')}</div></div><form id="arkusz">${zad.map(({ z, pkt }, i) => `<fieldset class="kartka" id="z${i}"><legend>Zadanie ${i + 1} · ${pkt} pkt</legend>${trescZadania(z)}${pole('w' + i, z)}</fieldset>`).join('')}<button class="guzik szeroki">Zakończ i sprawdź</button></form>`;
   zad.forEach(({ z }, i) => ozyw('w' + i, z)); window.scrollTo(0, 0);
   const max = zad.reduce((s, x) => s + x.pkt, 0);
+  const licz = () => { const jest = zad.map(({ z }, i) => z.opcje ? wybrane('w' + i).length > 0 : !!$('#w' + i).value.trim());
+    el.querySelectorAll('[data-do]').forEach((b, i) => { b.classList.toggle('jest', jest[i]); b.setAttribute('aria-label', `Przejdź do zadania ${i + 1}${jest[i] ? ', jest odpowiedź' : ''}`); }); $('#ileOdp').textContent = `Odpowiedzi: ${jest.filter(Boolean).length}/${zad.length}`; };
+  $('#arkusz').addEventListener('input', licz); licz();
+  el.querySelectorAll('[data-do]').forEach(b => b.onclick = () => $('#z' + b.dataset.do).scrollIntoView({ block: 'start' }));
   const oddaj = () => { clearInterval(zegar); zegar = null; pisze = false; $('#nav').hidden = false;
     const w = zad.map(({ z, pkt }, i) => rodzaj(z) === 'kod' ? { z, pkt, wpis: $('#w' + i).value, ulamek: null } : { z, pkt, ...ocenWynik('w' + i, z) });
     const zapisz = () => { const suma = w.reduce((s, x) => s + x.pkt * x.ulamek, 0);
       P.stan.proby.push({ data: P.dzien(), przedmiot: p.id, pkt: Math.round(suma * 100) / 100, max }); P.dodajXp(20);
       w.forEach(x => { if (x.ulamek < 1) P.ocen(x.z.id, x.ulamek >= 0.5 ? 'prawie' : 'nie'); }); ostrzez(); return suma; };
-    const naglowek = suma => `<section class="naglowek"><div class="duze punkty"><b>${liczba(suma)}/${max}</b><span>${suma / max >= 0.5 ? 'próg 50% osiągnięty' : 'poniżej progu 50%'}</span></div></section><p>Zadania bez kompletu punktów wrócą w powtórkach.</p>`;
+    const naglowek = suma => `<section class="naglowek"><div class="duze punkty"><b>${liczba(suma)}/${max}</b><span>${suma / max >= 0.5 ? 'próg 50% osiągnięty' : 'poniżej progu 50%'}</span></div>${['an', 'alg'].includes(p.id) ? `<div class="duze"><b>${stopien(suma / max)}</b><span>taka byłaby ocena</span></div>` : ''}</section><p>Zadania bez kompletu punktów wrócą w powtórkach.</p>`;
     const doOceny = w.some(x => x.ulamek === null);
     el.innerHTML = `<div id="podsum">${doOceny ? '<p>Porównaj swój kod z rozwiązaniem i oceń każde zadanie. Wtedy zapiszę wynik.</p>' : naglowek(zapisz())}</div>${w.map((x, i) => `<section class="kartka"><h2>Zadanie ${i + 1}${x.ulamek === null ? '' : `: ${liczba(x.pkt * x.ulamek)}/${x.pkt} pkt`}</h2>${trescZadania(x.z)}${x.wpis && x.wpis.trim() ? (x.ulamek === null ? `<h3>Twój kod</h3>${kod(x.wpis)}` : `<p>Twój wynik: <code>${esc(x.wpis)}</code></p>`) : x.wybor ? '' : '<p>Bez odpowiedzi.</p>'}${rozwiazanie(x.z, x.wybor)}${x.ulamek === null ? `<div class="oceny" data-nr="${i}">${[[0, 'Źle'], [0.5, 'Częściowo'], [1, 'Dobrze']].map(([u, n]) => `<button data-u="${u}" aria-pressed="false">${n}</button>`).join('')}</div>` : ''}</section>`).join('')}`;
     el.querySelectorAll('[data-u]').forEach(b => b.onclick = () => { const g = b.parentElement; if ($('#podsum .punkty')) return; w[g.dataset.nr].ulamek = +b.dataset.u;
@@ -328,6 +376,10 @@ $('#wstecz').innerHTML = IKONY.wstecz;
 window.addEventListener('hashchange', rysuj);
 // Enter sprawdza wynik: na telefonie klawiatura może zasłaniać przycisk
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'wpis' && e.target.tagName === 'INPUT') { const g = $('#sprawdz'); if (g) { e.preventDefault(); e.target.blur(); g.click(); } } });
+// Komputer: cyfry wybierają odpowiedź, Enter sprawdza i przechodzi dalej
+document.addEventListener('keydown', e => { const t = e.target, pole = t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && !['radio', 'checkbox'].includes(t.type)); if (!$('#ses') || pole || e.ctrlKey || e.altKey || e.metaKey) return;
+  if (/^[1-9]$/.test(e.key)) { const o = document.querySelectorAll('#wpis .opcja input')[e.key - 1]; if (o && !o.disabled) { e.preventDefault(); o.click(); } }
+  else if (e.key === 'Enter' && !['BUTTON', 'A', 'SUMMARY'].includes(t.tagName)) { const g = $('#nast') || $('#sprawdz'); if (g) { e.preventDefault(); g.click(); } } });
 motyw(); rysuj();
 if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !window.JEDEN_PLIK) navigator.serviceWorker.register('sw.js');
 })();

@@ -3,8 +3,8 @@
 Chromium, 360×740. 2026-12-27. Nie sprawdzano na fizycznym telefonie ani w Safari.
 
 - OK: start: przedmioty i plan (28.12 → 2.02 = 36 dni)
-- OK: każdy dział ma zadania (53 działów, 347 zadań)
-- OK: 522 ekranów: brak poziomego przewijania, błędów KaTeX i pustych wartości
+- OK: każdy dział ma zadania (55 działów, 382 zadań)
+- OK: 572 ekranów: brak poziomego przewijania, błędów KaTeX i pustych wartości
 - OK: każda wzorcowa odpowiedź przyjęta w interfejsie
 - OK: rozwiązanie ukryte przed próbą
 - OK: zły znak odrzucony
@@ -29,10 +29,21 @@ Chromium, 360×740. 2026-12-27. Nie sprawdzano na fizycznym telefonie ani w Safa
 - OK: próba tel: 10 zadań, 10 pkt (10 zad., 0/10)
 - OK: próba ti: 15 zadań, 15 pkt (15 zad., 0,5/15)
 - OK: próba mier: 11 zadań, 20 pkt (11 zad., 0/20)
+- OK: szukanie bez polskich znaków i z nimi
+- OK: szukanie bez wyników
+- OK: słabe punkty: zadanie zrobione źle
+- OK: szybka piątka: 5 zadań
+- OK: klawiatura: cyfra zaznacza odpowiedź
+- OK: klawiatura: Enter sprawdza
+- OK: zgłoszenie błędu prowadzi do Issues z id zadania
+- OK: próba liczy odpowiedzi
+- OK: próba z analizy pokazuje ocenę
+- OK: profil: kalendarz i najsłabsze działy
+- OK: komputer: menu nie zasłania treści
 - OK: LaTeX: brak klamer odrzucony
 - OK: ABCD: częściowa odpowiedź
 - OK: offline po pierwszym wczytaniu
 - OK: plik dist/sesja.html działa sam
 - OK: konsola bez błędów
 
-Błędów: 0/32
+Błędów: 0/43

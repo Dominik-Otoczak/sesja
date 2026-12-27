@@ -71,7 +71,9 @@ pre{background:var(--pole);border-radius:14px;padding:14px;overflow-x:auto;font-
 .test{border-top:1px solid var(--linia);padding:8px 0;display:grid;grid-template-columns:auto 1fr;gap:2px 12px}.test code{white-space:pre-wrap}
 .rys{overflow-x:auto;padding:6px 0}.rys svg{display:block;margin:0 auto;width:auto;max-width:100%;height:auto;stroke-width:1.8}.rys text{fill:var(--tusz);stroke:none;font:500 14px Lexend,sans-serif}.rys .kropka{fill:var(--tusz)}
 .kartka{border:2px solid var(--linia);border-radius:16px;margin:14px 0;padding:14px;min-width:0}.kartka>h2{margin:0 0 8px}.kartka legend{font-weight:650;padding:0 8px}.kartka .polecenie{font-size:1.02rem;font-weight:500}
-#zegar{position:sticky;top:56px;z-index:2;background:var(--tlo);padding:10px 0;margin:0;font-weight:650;font-variant-numeric:tabular-nums}
+#pasekProby{position:sticky;top:56px;z-index:2;background:var(--tlo);padding:10px 0;border-bottom:1px solid var(--linia)}#pasekProby p{display:flex;justify-content:space-between;margin:0 0 8px;font-variant-numeric:tabular-nums}#zegar{font-weight:650}#ileOdp{color:var(--cichy)}
+.numery{display:flex;gap:6px;overflow-x:auto}.numery button{font:inherit;font-size:.86rem;font-weight:600;flex:1 0 36px;min-height:36px;padding:0;border:2px solid var(--linia);border-radius:10px;background:var(--tlo);color:var(--cichy);cursor:pointer}.numery button.jest{background:var(--c);border-color:var(--c);color:#fff}
+.kartka{scroll-margin-top:170px}
 @media(max-width:351px){.droga{zoom:.86}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
@@ -80,3 +82,16 @@ pre{background:var(--pole);border-radius:14px;padding:14px;overflow-x:auto;font-
 .polecenie,.blok.duzy{animation:pokaz .22s ease-out}@keyframes pokaz{from{opacity:0;transform:translateY(10px)}}
 .ses-d>.guzik+.guzik{margin-top:8px}
 @supports (-webkit-touch-callout:none){textarea{font-size:16px}} /* iPhone powiększa stronę przy mniejszej czcionce pola */
+
+/* skróty, szukanie, teoria, kalendarz */
+.lupa{width:44px;height:44px;display:grid;place-items:center;color:var(--tusz);margin-right:-10px}.gora .licznik+.lupa{margin-left:-4px}
+.skroty{margin:12px 0}.skroty .guzik{padding:10px 6px;gap:6px;font-size:.9rem;font-weight:600;white-space:nowrap}
+#fraza{margin-top:12px}.lista b{font-variant-numeric:tabular-nums;font-weight:600;color:var(--cichy)}
+.zglos{font-size:.88rem;margin:16px 0 4px}.zglos a{display:inline-flex;align-items:center;min-height:44px;color:var(--cichy)}
+.skrot h2 a{color:var(--tusz);text-decoration-color:var(--linia);text-underline-offset:4px}
+.kal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-width:320px}.kal small{text-align:center}.kal i{aspect-ratio:1;border-radius:8px;background:var(--pole)}.kal .n1{background:color-mix(in srgb,var(--c) 35%,var(--tlo))}.kal .n2{background:color-mix(in srgb,var(--c) 65%,var(--tlo))}.kal .n3{background:var(--c)}.kal .pozniej{background:none;border:1px dashed var(--linia)}.kal .dzis{outline:2px solid var(--tusz);outline-offset:1px}
+/* komputer: menu z boku, przedmioty w dwóch kolumnach */
+@media(min-width:1180px){#app{max-width:760px}.w-sesji#app{max-width:680px}main{padding-bottom:48px}.przedmioty{grid-template-columns:1fr 1fr}
+#nav{top:16px;bottom:auto;left:calc(50% - 580px);transform:none;width:176px;flex-direction:column;gap:4px;border:0;padding:0}#nav a{flex:none;flex-direction:row;gap:12px;padding:10px 14px;font-size:.95rem}
+.opcja:hover,.lista a:hover,.przedmioty a:hover,.przypomnij:hover{background:var(--pole)}}
+@media print{#nav,#gora,.ekran{display:none!important}main{padding:0}#app{max-width:none}body{font-size:11px;color:#000;background:#fff}.fiszka{padding:4px 0;margin:0 0 4px;background:none;break-inside:avoid}.kroki li,.pulapki li{margin:0 0 3px;break-inside:avoid}.skrot h2{margin:12px 0 4px;break-after:avoid}.skrot h3{margin:6px 0 2px}}

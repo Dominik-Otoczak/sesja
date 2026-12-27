@@ -1,4 +1,4 @@
-// Przedmioty, terminy i spis działów. Źródło: brief z 25.12.2026 (ePortal, tegoroczne).
+// Przedmioty, terminy i spis działów. Źródło: ePortal, stan na 27.12.2026.
 // termin: null = nieznany; użytkownik wpisuje go w aplikacji. Niczego tu nie zgadywać.
 window.BAZA = { przedmioty: [], dzialy: {} };
 // Krok rozwiązania może być samym tekstem albo {t, spr, py}.
@@ -13,7 +13,7 @@ BAZA.przedmioty = [
   { id: 'alg', nazwa: 'Algebra liniowa', skrot: 'Algebra', forma: 'Egzamin pisemny, zadania 0–1 pkt, próg 50%',
     termin: '2027-02-05T09:00', terminOpis: 'okno 9–15', poprawa: '11.02, 9–13',
     dzialy: [['alg-indukcja','Indukcja i dwumian Newtona'],['alg-zespolone','Liczby zespolone'],['alg-wielomiany','Wielomiany i ułamki proste'],['alg-macierze','Macierze'],['alg-wyznaczniki','Wyznaczniki'],['alg-uklady','Układy równań'],['alg-rzad','Rząd macierzy'],['alg-wlasne','Wartości i wektory własne'],['alg-diag','Diagonalizacja'],['alg-wektory','Wektory'],['alg-sferyczne','Współrzędne sferyczne i cylindryczne'],['alg-r3','Płaszczyzna i prosta w R³']],
-    egzamin: { opis: '10 zadań, każde innego typu, 75 min', ile: 10, minuty: 75, typy: ['potega-C','pierwiastki-C','rownanie-C','wielomian','ulamki','macierzowe','wyznacznik','uklad','parametr','wlasne','slad','sferyczne','wektorowy','czworoscian','kat','punkt-prosta','skosne'] } },
+    egzamin: { opis: '10 zadań, każde innego typu, 75 min', ile: 10, minuty: 75, typy: ['potega-C','pierwiastki-C','rownanie-C','wielomian','ulamki','macierzowe','wyznacznik','uklad','parametr','wlasne','slad','sferyczne','wektorowy','czworoscian','kat','punkt-prosta','skosne','pole-trojkata','rzut','prostopadle'] } },
   { id: 'an', nazwa: 'Analiza matematyczna', skrot: 'Analiza', forma: 'Egzamin pisemny, zadania 0–1 pkt, próg 50%',
     termin: '2027-02-08T09:00', terminOpis: 'okno 9–15', poprawa: '15.02, 9–13',
     dzialy: [['an-funkcje','Funkcje'],['an-ciagi','Ciągi'],['an-szeregi','Szeregi'],['an-granice','Granice, ciągłość, asymptoty'],['an-pochodne','Pochodne i reguła de l’Hospitala'],['an-przebieg','Przebieg zmienności'],['an-wielu','Funkcje wielu zmiennych'],['an-nieoznaczone','Całki nieoznaczone'],['an-wymierne','Całki funkcji wymiernych'],['an-oznaczona','Całka oznaczona i zastosowania'],['an-wielokrotne','Całki podwójne i potrójne']],
@@ -21,11 +21,11 @@ BAZA.przedmioty = [
       typy: ['pochodna','calka-czesci','hospital','ciag-e','dlugosc-krzywej','pole','mieszana','ekstrema-2zm','monotonicznosc-wypuklosc','asymptoty','calka-oznaczona'] } },
   { id: 'tel', nazwa: 'Podstawy telekomunikacji', skrot: 'Telekom', forma: 'Test ABCD, zwykle 10 pytań, próg 50%',
     termin: null, planDo: '2027-01-20T12:00', terminOpis: 'I termin: przedostatni wykład, II: ostatni', poprawa: 'ostatni wykład',
-    dzialy: [['tel-podstawy','Rola i system telekomunikacyjny'],['tel-sygnal','Próbkowanie i PCM'],['tel-modulacje','Kodowanie, modulacje, zwielokrotnianie'],['tel-media','Tor i media transmisyjne'],['tel-sieci','Sieci komputerowe, OSI, TCP/IP'],['tel-dostep','Sieci dostępowe i szkieletowe'],['tel-komorkowe','Sieci komórkowe 2G–6G'],['tel-radio','Satelitarne, rozsiewcze, bezprzewodowe']],
+    dzialy: [['tel-podstawy','Rola i system telekomunikacyjny'],['tel-sygnal','Próbkowanie i PCM'],['tel-modulacje','Kodowanie, modulacje, zwielokrotnianie'],['tel-kodowanie','Kodowanie kanałowe i szyfry'],['tel-media','Tor i media transmisyjne'],['tel-sieci','Sieci komputerowe, OSI, TCP/IP'],['tel-dostep','Sieci dostępowe i szkieletowe'],['tel-komorkowe','Sieci komórkowe 2G–6G'],['tel-radio','Satelitarne, rozsiewcze, bezprzewodowe']],
     egzamin: { opis: '10 pytań', ile: 10, minuty: null, typy: [] } },
   { id: 'ti', nazwa: 'Technologie informacyjne', skrot: 'TI', forma: 'W zeszłym roku: 15 pytań ABCD',
-    termin: null, planDo: '2027-01-20T12:00', terminOpis: 'w zeszłym roku na przedostatnich zajęciach', poprawa: null, uwaga: 'Materiał pochodzi ze slajdów z 2025/26, a forma testu z zeszłego roku. Tegoroczne zasady są na forum kursu.',
-    dzialy: [['ti-podstawy','Podstawy IT'],['ti-latex','LaTeX i Beamer'],['ti-arkusze','Arkusze, Solver, VBA'],['ti-sql','Bazy danych i SQL'],['ti-obliczenia','Obliczenia matematyczne'],['ti-systemy','Systemy operacyjne'],['ti-skrypty','Skrypty: cmd, PowerShell, Bash'],['ti-python','Python'],['ti-bezp','Bezpieczeństwo'],['ti-struktury','Struktury danych i kopiec'],['ti-protokoly','Protokoły sieciowe']],
+    termin: null, planDo: '2027-01-20T12:00', terminOpis: 'kolokwium na przedostatnich zajęciach', poprawa: null, uwaga: 'Forma testu pochodzi z zeszłego roku. Tegoroczne zasady: kolokwium na przedostatnich zajęciach, a ocena to średnia z laboratorium i kolokwium.',
+    dzialy: [['ti-podstawy','Podstawy IT'],['ti-latex','LaTeX i Beamer'],['ti-arkusze','Arkusze, Solver, VBA'],['ti-sql','Bazy danych i SQL'],['ti-obliczenia','Obliczenia matematyczne'],['ti-systemy','Systemy operacyjne'],['ti-skrypty','Skrypty: cmd, PowerShell, Bash'],['ti-python','Python'],['ti-bezp','Bezpieczeństwo'],['ti-struktury','Struktury danych i kopiec'],['ti-protokoly','Protokoły sieciowe'],['ti-neuro','Sieci neuronowe']],
     egzamin: { opis: '15 pytań', ile: 15, minuty: null, typy: [] } },
   { id: 'mier', nazwa: 'Miernictwo', skrot: 'Miernictwo', forma: 'W zeszłym roku: 20 pkt (poprawkowe)',
     termin: null, planDo: '2027-01-20T12:00', terminOpis: 'sprawdź u prowadzącego', poprawa: null, uwaga: 'Zakres z zeszłego roku, niepotwierdzony.',
