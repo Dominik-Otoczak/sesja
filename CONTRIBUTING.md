@@ -1,0 +1,37 @@
+# Jak pomóc
+
+**Znalazłeś błąd w zadaniu?** Załóż Issue: treść zadania, co jest źle i jaki wynik jest poprawny. Kodu nie trzeba znać.
+
+**Chcesz zmienić coś samodzielnie:**
+1. Zrób fork, a w nim zmiany na osobnej gałęzi.
+2. Uruchom `node tools/buduj.mjs` i dodaj do commita zmieniony `sw.js`. Bez tego telefony nie pobiorą nowej wersji.
+3. Uruchom testy i otwórz Pull Request.
+
+Podgląd: `python3 -m http.server`, potem http://localhost:8000.
+
+## Gdzie co jest
+- `data/`: przedmioty, teoria i zadania. Lista działów jest w `przedmioty.js`.
+- `js/app.js`: ekrany. `js/wyrazenia.js`: sprawdzanie wyników. `js/postep.js`: zapis postępu.
+- `css/app.css`: wygląd. `android/`: opakowanie do APK. `raporty/`: wyniki testów.
+
+## Zasady dla zadań
+- **Tylko własne zadania.** Nie wrzucaj arkuszy, list, slajdów ani zdjęć kolokwiów. Prawa do nich mają prowadzący.
+- **Id zadania jest stałe.** Trzyma postęp użytkowników, więc go nie zmieniaj i nie używaj ponownie.
+- **Zadanie rachunkowe ma pole `spr`** z obliczeniem w Pythonie (sympy), które potwierdza wynik.
+- **W pytaniach ABCD** poprawne odpowiedzi stoją na początku listy. Aplikacja sama je miesza.
+- **Kod w C/C++** musi się kompilować bez ostrzeżeń i mieć testy.
+
+Najprościej skopiować podobne zadanie z tego samego działu i je zmienić.
+
+## Testy
+    pip install sympy antlr4-python3-runtime==4.11
+    npm install --no-save playwright && npx playwright install chromium
+
+    python3 tools/weryfikuj.py    # wyniki zadań
+    python3 tools/testuj_kod.py   # programy (potrzebne gcc i g++)
+    node tools/test_app.cjs       # interfejs
+
+Te same testy uruchamiają się przy każdym Pull Requeście.
+
+## APK
+`bash tools/buduj_apk.sh NUMER NAZWA`. Skrypt tworzy własny klucz podpisu, więc taki APK nie zaktualizuje aplikacji od autora. Oficjalne wydania buduje autor.

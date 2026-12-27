@@ -1,0 +1,66 @@
+// Test w Chromium, 360 px. Uruchom: node tools/test_app.cjs [katalog-zrzutów]
+const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
+const K = path.join(__dirname, '..'), Z = process.argv[2]; const T = { html: 'text/html', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', woff2: 'font/woff2', webmanifest: 'application/manifest+json' };
+const wyn = []; const t = (n, ok, i = '') => { wyn.push([n, !!ok, i]); console.log(ok ? 'OK  ' : 'BŁĄD', n, i); };
+(async () => {
+  const srv = http.createServer((q, o) => { const p = path.join(K, q.url === '/' ? 'index.html' : decodeURIComponent(q.url.split('?')[0])); if (!p.startsWith(K) || !fs.existsSync(p)) { o.writeHead(404); return o.end(); } o.writeHead(200, { 'content-type': T[p.split('.').pop()] || 'text/plain' }); o.end(fs.readFileSync(p)); }).listen(0);
+  const U = `http://localhost:${srv.address().port}/`, b = await chromium.launch();
+  const bledy = [], nowa = async (o = {}) => { const c = await b.newContext({ viewport: { width: 360, height: 740 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true, locale: 'pl-PL', timezoneId: 'Europe/Warsaw', ...o }); const s = await c.newPage(); s.on('console', m => m.type() === 'error' && bledy.push(m.text())); s.on('pageerror', e => bledy.push(e.message)); return s; };
+  const zrzut = (s, n) => Z ? s.screenshot({ path: `${Z}/${n}.png` }) : 0;
+  const s = await nowa(); await s.clock.install({ time: new Date('2026-12-28T10:00:00+01:00') });
+  const idz = async h => { await s.goto(U + h); await s.waitForTimeout(60); };
+  await idz(''); await zrzut(s, '1-start');
+  t('start: przedmioty i plan', (await s.textContent('main')).includes('za 36 dni') && await s.locator('.przedmioty li').count() === 6, '28.12 → 2.02 = 36 dni');
+  const { ids, dz, lek, wzorce } = await s.evaluate(() => { const d = Object.values(BAZA.dzialy), z = d.flatMap(x => x.zadania); return { ids: z.map(x => x.id), dz: Object.keys(BAZA.dzialy),
+    lek: z.length, wzorce: Object.fromEntries(z.map(x => [x.id, { odp: x.odp, dobre: x.opcje && x.dobre, kod: !!x.rozwKod, wsk: !!x.wskazowka }])) }; });
+  const PR = ['prog', 'alg', 'an', 'tel', 'ti', 'mier'];
+  t('każdy dział ma zadania', await s.evaluate(() => BAZA.przedmioty.every(p => p.dzialy.every(d => BAZA.dzialy[d[0]] && BAZA.dzialy[d[0]].zadania.length))), `${dz.length} działów, ${ids.length} zadań`);
+  const ekrany = ['', '#/powtorki', '#/proby', '#/profil', ...PR.map(p => '#/przedmiot/' + p), ...PR.map(p => '#/proba/' + p), ...dz.map(d => '#/dzial/' + d), ...dz.map(d => '#/lekcja/' + d + '/1'), ...dz.map(d => '#/sprawdzian/' + d), ...ids.map(i => '#/zadanie/' + i)], szer = [], zleOdp = [];
+  // Ekrany dzielone na 4 karty; każda wzorcowa odpowiedź wpisywana przez interfejs
+  await Promise.all([0, 1, 2, 3].map(async w => { const q = await nowa(); await q.goto(U);
+    for (let k = w; k < ekrany.length; k += 4) { const h = ekrany[k]; await q.evaluate(h => { location.hash = h || '#/'; }, h); await q.waitForFunction(h => location.hash === (h || '#/'), h); await q.waitForTimeout(20);
+      if (h.includes('zadanie')) { const z = wzorce[h.split('/')[2]]; if (z.wsk) await q.click('#wsk');
+        if (z.kod) { await q.click('#kartka'); await q.evaluate(() => document.querySelectorAll('details').forEach(d => d.open = true)); }
+        else { if (z.dobre) for (const o of z.dobre) await q.check(`#wpis input[value="${o}"]`); else await q.fill('#wpis', z.odp); await q.click('#sprawdz');
+          if (!await q.locator('.ses-d.dobrze').count()) zleOdp.push(h); else await q.click('#pokaz'); } }
+      const r = await q.evaluate(() => [Math.max(document.documentElement.scrollWidth, ...[...document.querySelectorAll('.ses-t')].map(e => e.scrollWidth)), document.querySelectorAll('.katex-error').length, /undefined|\[object|NaN/.test(document.querySelector('main').innerText)]); if (r[0] > 360 || r[1] || r[2]) szer.push(h + ':' + r); }
+    await q.context().close(); }));
+  t(`${ekrany.length} ekranów: brak poziomego przewijania, błędów KaTeX i pustych wartości`, !szer.length, szer.join(' '));
+  t('każda wzorcowa odpowiedź przyjęta w interfejsie', !zleOdp.length, zleOdp.join(' '));
+  await idz('#/przedmiot/an'); await zrzut(s, '2-sciezka'); await idz('#/dzial/an-pochodne'); await zrzut(s, '3-teoria');
+  // Lekcja: błąd, poprawa, powrót błędnego zadania, ekran końcowy
+  await idz('#/lekcja/an-pochodne/1'); t('rozwiązanie ukryte przed próbą', !(await s.textContent('#reszta')) && !await s.locator('#pokaz').count());
+  await s.fill('#wpis', '6cos(2x)^2 sin(2x)'); await s.click('#sprawdz'); t('zły znak odrzucony', (await s.textContent('#ocena')).includes('Jeszcze nie')); await s.click('#znowu');
+  await s.fill('#wpis', '-6cos²(2x)·sin2x'); await s.click('#sprawdz'); t('poprawiony wynik przyjęty w innym zapisie', (await s.textContent('#ocena')).includes('Teraz dobrze')); await zrzut(s, '4-dobrze'); await s.click('#nast');
+  await s.fill('#wpis', 'x'); await s.click('#sprawdz'); await s.click('#pokaz'); await s.waitForTimeout(300); await zrzut(s, '5-zle'); await s.click('#nast');
+  await s.fill('#wpis', wzorce['an-poch-03'].odp); await s.click('#sprawdz'); await s.click('#nast'); t('błędne zadanie wraca na końcu lekcji', (await s.textContent('.etykieta')).startsWith('Poprawka'));
+  await s.fill('#wpis', wzorce['an-poch-02'].odp); await s.click('#sprawdz'); await s.click('#nast'); t('ekran końcowy i następna lekcja', (await s.textContent('main')).includes('1/3') && await s.getAttribute('.ses-d a', 'href') === '#/lekcja/an-pochodne/2'); await zrzut(s, '6-koniec');
+  await s.reload(); const st = await s.evaluate(() => ({ z: Object.fromEntries(Object.entries(POSTEP.stan.zadania).map(([k, v]) => [k, v.ocena + ' ' + v.nast])), xp: POSTEP.stan.xp, dni: Object.keys(POSTEP.stan.dni).length }));
+  t('postęp po odświeżeniu: oceny, terminy +1/+3/+7, punkty', st.z['an-poch-02'] === 'nie 2026-12-29' && st.z['an-poch-01'] === 'prawie 2026-12-31' && st.z['an-poch-03'] === 'umiem 2027-01-04' && st.xp === 23 && st.dni === 1, JSON.stringify(st));
+  await s.clock.setSystemTime(new Date('2026-12-29T09:00:00+01:00')); await idz('#/profil'); await idz(''); await s.reload(); t('powtórka wraca następnego dnia', (await s.textContent('.przypomnij')).includes('1 zadanie czeka'));
+  await s.click('.przypomnij'); await s.waitForTimeout(80); t('sesja powtórkowa', (await s.textContent('.polecenie')).includes('Oblicz pochodną'));
+  await idz('#/profil'); const [d] = await Promise.all([s.waitForEvent('download'), s.click('#eksport')]); const plik = await d.path();
+  await s.evaluate(() => localStorage.clear()); await s.reload(); await s.setInputFiles('#import', plik); await s.waitForTimeout(100); t('eksport i import', (await s.textContent('#info')).includes('3 ocen') && await s.evaluate(() => POSTEP.stan.xp) === 23);
+  await s.setInputFiles('#import', { name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"a":1}') }); await s.waitForTimeout(100); t('zły plik nie kasuje postępu', (await s.textContent('#info')).includes('bez zmian') && await s.evaluate(() => Object.keys(POSTEP.stan.zadania).length) === 3);
+  const stary = { wersja: 1, zadania: { 'an-fun-02': { ocena: 'umiem', data: '2026-12-29', nast: '2027-01-05', ile: 1, od: '2026-12-29' } }, terminy: {}, proby: [], motyw: 'auto' };
+  await s.evaluate(o => localStorage.setItem('sesja-postep', JSON.stringify(o)), stary); await s.reload(); t('postęp z wersji 1.2 wczytany, seria i punkty dopisane', await s.evaluate(() => POSTEP.stan.zadania['an-fun-02'].ocena === 'umiem' && POSTEP.stan.xp === 10 && Object.keys(POSTEP.stan.dni).length === 1));
+  await idz('#/profil'); await s.fill('[data-termin=mier]', '2027-01-27T11:15'); await s.dispatchEvent('[data-termin=mier]', 'change'); await idz('#/przedmiot/mier'); await s.reload(); t('własny termin zostaje', (await s.textContent('.naglowek')).includes('27 stycznia'));
+  await idz('#/zadanie/an-poch-01'); await s.reload(); await s.click('.klaw [data-w="cos(|)"]'); await s.keyboard.type('2x'); t('klawisze wzorów wstawiają w miejscu kursora', await s.inputValue('#wpis') === 'cos(2x)');
+  await idz('#/zadanie/prog-petle-02'); await s.reload(); await s.fill('#wpis', 'int m;'); await s.click('#sprawdz'); t('za krótki kod nie odblokowuje', !(await s.textContent('#reszta')));
+  await s.fill('#wpis', 'int m = 0;\nfor (int i = 1; i < n; i++)\n    if (t[i] > t[m]) m = i;\nreturn m;'); await zrzut(s, '7-kod'); await s.reload(); t('szkic kodu zostaje po odświeżeniu', (await s.inputValue('#wpis')).includes('return m'));
+  await idz('#/proba/an'); await s.reload(); await s.click('#zacznij'); await zrzut(s, '8-proba'); t('próba z analizy: 10 zadań, 75 min, bez rozwiązań', await s.locator('#arkusz fieldset').count() === 10 && /75:00|74:5\d/.test(await s.textContent('#zegar')) && !(await s.textContent('main')).includes('Rozwiązanie'));
+  s.once('dialog', x => x.dismiss()); await s.evaluate(() => { location.hash = '#/'; }); await s.waitForTimeout(80); t('przypadkowe wyjście z próby pyta o zgodę', await s.locator('#arkusz').count() === 1);
+  await s.clock.runFor(76 * 60e3); t('próba kończy się po czasie', (await s.textContent('#podsum')).includes('0/10'));
+  for (const [p, n, m] of [['alg', 10, 10], ['prog', 3, 3], ['tel', 10, 10], ['ti', 15, 15], ['mier', 11, 20]]) { await idz('#/proba/' + p); await s.reload(); await s.click('#zacznij'); const ile = await s.locator('#arkusz fieldset').count();
+    await s.click('#arkusz > .guzik'); for (const g of await s.locator('[data-nr]').all()) await g.locator('[data-u="0.5"]').click();
+    const w = await s.textContent('#podsum .punkty b'); t(`próba ${p}: ${n} zadań, ${m} pkt`, ile === n && w.endsWith(`/${m}`), `${ile} zad., ${w}`); }
+  await idz('#/zadanie/ti-lat-02'); await s.reload(); await s.fill('#wpis', 'a^10+b_12'); await s.click('#sprawdz'); t('LaTeX: brak klamer odrzucony', (await s.textContent('#ocena')).includes('Jeszcze nie')); await zrzut(s, '9-latex');
+  await idz('#/zadanie/ti-bez-01'); await s.reload(); await s.locator('.opcja', { hasText: 'szybsze' }).click(); await s.click('#sprawdz'); t('ABCD: częściowa odpowiedź', (await s.textContent('#ocena')).includes('Częściowo')); await zrzut(s, '10-abcd');
+  await idz('#/zadanie/mier-dc-02'); await s.reload(); await zrzut(s, '11-schemat'); await idz('#/przedmiot/ti'); await zrzut(s, '12-ti');
+  await s.evaluate(() => navigator.serviceWorker.ready); await s.waitForTimeout(500); await s.context().setOffline(true); await s.goto(U); await s.waitForTimeout(100); t('offline po pierwszym wczytaniu', (await s.textContent('main')).includes('Plan na dziś')); srv.close();
+  const c = await nowa({ colorScheme: 'dark' }); await c.goto('file://' + K + '/dist/sesja.html#/zadanie/an-hosp-03'); await c.waitForTimeout(150); await zrzut(c, '13-ciemny'); t('plik dist/sesja.html działa sam', (await c.textContent('main')).includes('Oblicz granicę'));
+  t('konsola bez błędów', !bledy.length, bledy.join(' | '));
+  const zle = wyn.filter(w => !w[1]).length;
+  fs.writeFileSync(K + '/raporty/aplikacja.md', `# Raport: test aplikacji\n\nChromium, 360×740. ${new Date().toISOString().slice(0, 10)}. Nie sprawdzano na fizycznym telefonie ani w Safari.\n\n` + wyn.map(w => `- ${w[1] ? 'OK' : 'BŁĄD'}: ${w[0]}${w[2] ? ` (${w[2]})` : ''}`).join('\n') + `\n\nBłędów: ${zle}/${wyn.length}\n`);
+  await b.close(); process.exit(zle ? 1 : 0);
+})().catch(e => { console.error(e); process.exit(2); });

@@ -1,0 +1,19 @@
+name: Testy
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  testy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: pip install --break-system-packages sympy antlr4-python3-runtime==4.11
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - name: Czy sw.js jest aktualny
+        run: node tools/buduj.mjs && git diff --exit-code sw.js
+      - run: python3 tools/weryfikuj.py
+      - run: python3 tools/testuj_kod.py
+      - run: node tools/test_app.cjs

@@ -1,0 +1,5 @@
+const { chromium } = require('playwright'), fs = require('fs'); const R = __dirname + '/../android/res/';
+(async () => { const b = await chromium.launch(), s = await b.newPage(); const znak = (k, m) => `<path transform="translate(${m} ${m}) scale(${k})" d="M42 16H22l13 16-13 16h20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+  for (const [d, n] of [['mdpi', 1], ['hdpi', 1.5], ['xhdpi', 2], ['xxhdpi', 3], ['xxxhdpi', 4]]) for (const [f, px, w] of [['ikona', 48, `<rect width="64" height="64" rx="12" fill="#1f4fbf"/>${znak(1, 0)}`], ['ikona_przod', 108, znak(0.62, 12.16)]]) {
+    const r = Math.round(px * n); await s.setViewportSize({ width: r, height: r }); await s.setContent(`<style>*{margin:0;background:transparent}svg{display:block}</style><svg width="${r}" height="${r}" viewBox="0 0 64 64">${w}</svg>`);
+    fs.mkdirSync(R + 'mipmap-' + d, { recursive: true }); await s.screenshot({ path: `${R}mipmap-${d}/${f}.png`, omitBackground: true }); } await b.close(); })();

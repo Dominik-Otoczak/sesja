@@ -1,0 +1,3 @@
+// Ikony dla przeglądarek i iPhone'a (bez zaokrągleń, iOS przycina je sam)
+const { chromium } = require('playwright'); (async () => { const b = await chromium.launch(), s = await b.newPage();
+for (const r of [180, 192, 512]) { await s.setViewportSize({ width: r, height: r }); await s.setContent(`<style>*{margin:0}svg{display:block}</style><svg width="${r}" height="${r}" viewBox="0 0 64 64"><rect width="64" height="64" fill="#1f4fbf"/><path d="M42 16H22l13 16-13 16h20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`); await s.screenshot({ path: `${__dirname}/../ikona-${r}.png` }); } await b.close(); })();

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="pl.sesja.nauka">
+    <!-- Brak uprawnienia INTERNET: aplikacja nie może niczego wysłać. -->
+    <application android:label="Sesja" android:icon="@mipmap/ikona" android:theme="@style/Motyw" android:allowBackup="true">
+        <activity android:name=".Glowna" android:exported="true" android:launchMode="singleTask" android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

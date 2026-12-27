@@ -1,0 +1,316 @@
+# Raport: wyniki zadań
+
+Data: 2026-12-27. `tools/weryfikuj.py`, sympy 1.14.0.
+
+| Zadanie | Sposób | Kroki sprawdzone | Stan |
+|---|---|---|---|
+| alg-ind-01 | sympy | 1/2 | OK |
+| alg-ind-02 | sympy | 1/2 | OK |
+| alg-ind-03 | sympy | 1/3 | OK |
+| alg-zesp-01 | sympy | 1/3 | OK |
+| alg-zesp-02 | sympy | 2/2 | OK |
+| alg-zesp-03 | sympy | 0/3 | OK |
+| alg-zesp-04 | sympy | 0/2 | OK |
+| alg-zesp-05 | sympy | 2/2 | OK |
+| alg-zesp-06 | sympy | 3/3 | OK |
+| alg-wiel-01 | sympy | 1/3 | OK |
+| alg-wiel-02 | sympy | 1/3 | OK |
+| alg-wiel-03 | sympy | 0/3 | OK |
+| alg-wiel-04 | sympy | 0/3 | OK |
+| alg-mac-01 | sympy | 0/3 | OK |
+| alg-mac-02 | sympy | 1/2 | OK |
+| alg-mac-03 | sympy | 1/2 | OK |
+| alg-wyz-01 | sympy | 1/2 | OK |
+| alg-wyz-02 | sympy | 2/3 | OK |
+| alg-wyz-03 | sympy | 0/2 | OK |
+| alg-wyz-04 | sympy | 2/3 | OK |
+| alg-ukl-01 | sympy | 1/3 | OK |
+| alg-ukl-02 | sympy | 0/3 | OK |
+| alg-ukl-03 | sympy | 2/3 | OK |
+| alg-ukl-04 | sympy | 0/3 | OK |
+| alg-rzad-01 | sympy | 1/3 | OK |
+| alg-rzad-02 | sympy | 0/2 | OK |
+| alg-rzad-03 | sympy | 1/3 | OK |
+| alg-wla-01 | sympy | 2/3 | OK |
+| alg-wla-02 | sympy | 0/2 | OK |
+| alg-wla-03 | sympy | 1/3 | OK |
+| alg-diag-01 | sympy | 0/2 | OK |
+| alg-diag-02 | sympy | 0/2 | OK |
+| alg-diag-03 | sympy | 2/2 | OK |
+| alg-diag-04 | ABCD, policzone | - | OK |
+| alg-wek-01 | sympy | 1/4 | OK |
+| alg-wek-02 | sympy | 1/3 | OK |
+| alg-wek-03 | sympy | 1/3 | OK |
+| alg-wek-04 | sympy | 1/2 | OK |
+| alg-wek-05 | sympy | 0/2 | OK |
+| alg-sfe-01 | sympy | 0/3 | OK |
+| alg-sfe-02 | sympy | 0/3 | OK |
+| alg-sfe-03 | sympy | 0/2 | OK |
+| alg-sfe-04 | sympy | 0/2 | OK |
+| alg-r3-01 | sympy | 0/2 | OK |
+| alg-r3-02 | sympy | 0/2 | OK |
+| alg-r3-03 | sympy | 1/3 | OK |
+| alg-r3-04 | sympy | 1/3 | OK |
+| alg-r3-05 | sympy | 2/3 | OK |
+| alg-r3-06 | sympy | 2/3 | OK |
+| alg-r3-07 | sympy | 0/2 | OK |
+| an-poch-01 | sympy | 2/3 | OK |
+| an-poch-02 | sympy | 2/3 | OK |
+| an-poch-03 | sympy | 2/3 | OK |
+| an-poch-04 | sympy | 2/3 | OK |
+| an-poch-05 | sympy | 2/3 | OK |
+| an-hosp-01 | sympy | 1/3 | OK |
+| an-hosp-02 | sympy | 1/3 | OK |
+| an-hosp-03 | sympy | 2/3 | OK |
+| an-hosp-04 | sympy | 3/3 | OK |
+| an-hosp-05 | sympy | 2/3 | OK |
+| an-hosp-06 | sympy | 0/2 | OK |
+| an-fun-01 | sympy | 0/2 | OK |
+| an-fun-02 | sympy | 0/2 | OK |
+| an-fun-03 | sympy | 0/3 | OK |
+| an-cia-01 | sympy | 1/3 | OK |
+| an-cia-02 | sympy | 1/3 | OK |
+| an-cia-03 | sympy | 1/3 | OK |
+| an-cia-04 | sympy | 0/2 | OK |
+| an-cia-05 | sympy | 0/2 | OK |
+| an-sze-01 | sympy | 0/2 | OK |
+| an-sze-02 | ABCD, policzone | - | OK |
+| an-sze-03 | sympy | 0/3 | OK |
+| an-sze-04 | ABCD, policzone | - | OK |
+| an-gra-01 | sympy | 0/2 | OK |
+| an-gra-02 | sympy | 0/2 | OK |
+| an-gra-03 | sympy | 1/2 | OK |
+| an-gra-04 | sympy | 1/3 | OK |
+| an-gra-05 | sympy | 0/3 | OK |
+| an-gra-06 | sympy | 0/2 | OK |
+| an-prz-01 | sympy | 1/3 | OK |
+| an-prz-02 | sympy | 2/3 | OK |
+| an-prz-03 | sympy | 1/3 | OK |
+| an-prz-04 | sympy | 1/2 | OK |
+| an-prz-05 | sympy | 0/2 | OK |
+| an-wie-01 | sympy | 1/2 | OK |
+| an-wie-02 | sympy | 1/2 | OK |
+| an-wie-03 | sympy | 1/2 | OK |
+| an-wie-04 | sympy | 1/4 | OK |
+| an-wie-05 | sympy | 0/3 | OK |
+| an-wie-06 | sympy | 0/3 | OK |
+| an-wie-07 | sympy | 0/2 | OK |
+| an-nie-01 | sympy | 0/2 | OK |
+| an-nie-02 | sympy | 0/2 | OK |
+| an-nie-03 | sympy | 0/2 | OK |
+| an-nie-04 | sympy | 0/3 | OK |
+| an-nie-05 | sympy | 0/2 | OK |
+| an-wym-01 | sympy | 1/2 | OK |
+| an-wym-02 | sympy | 1/2 | OK |
+| an-wym-03 | sympy | 0/2 | OK |
+| an-wym-04 | sympy | 1/2 | OK |
+| an-ozn-01 | sympy | 1/2 | OK |
+| an-ozn-02 | sympy | 1/2 | OK |
+| an-ozn-03 | sympy | 0/2 | OK |
+| an-ozn-04 | sympy | 1/3 | OK |
+| an-ozn-05 | sympy | 0/2 | OK |
+| an-ozn-06 | sympy | 0/3 | OK |
+| an-ozn-07 | sympy | 0/2 | OK |
+| an-ozn-08 | sympy | 0/2 | OK |
+| an-wlk-01 | sympy | 0/2 | OK |
+| an-wlk-02 | sympy | 0/2 | OK |
+| an-wlk-03 | sympy | 0/3 | OK |
+| an-wlk-04 | sympy | 0/2 | OK |
+| mier-dc-01 | sympy | 0/2 | OK |
+| mier-dc-02 | sympy | 0/3 | OK |
+| mier-dc-03 | sympy | 0/3 | OK |
+| mier-dc-04 | sympy | 0/2 | OK |
+| mier-dc-05 | sympy | 0/1 | OK |
+| mier-dc-06 | sympy | 0/2 | OK |
+| mier-dc-07 | sympy | 0/2 | OK |
+| mier-dc-08 | sympy | 0/2 | OK |
+| mier-ble-01 | sympy | 0/2 | OK |
+| mier-ble-02 | sympy | 0/3 | OK |
+| mier-ble-03 | sympy | 0/3 | OK |
+| mier-ble-04 | sympy | 0/1 | OK |
+| mier-ble-05 | sympy | 0/2 | OK |
+| mier-db-01 | sympy | 0/3 | OK |
+| mier-db-02 | sympy | 0/2 | OK |
+| mier-db-03 | sympy | 0/2 | OK |
+| mier-teo-01 | źródło | - | OK |
+| mier-teo-02 | źródło | - | OK |
+| mier-teo-03 | źródło | - | OK |
+| mier-teo-04 | źródło | - | OK |
+| mier-teo-05 | źródło | - | OK |
+| mier-teo-06 | źródło | - | OK |
+| mier-teo-07 | źródło | - | OK |
+| mier-teo-08 | źródło | - | OK |
+| mier-teo-09 | źródło | - | OK |
+| mier-teo-10 | źródło | - | OK |
+| mier-teo-11 | źródło | - | OK |
+| mier-teo-12 | źródło | - | OK |
+| mier-teo-13 | źródło | - | OK |
+| mier-teo-14 | źródło | - | OK |
+| mier-teo-15 | źródło | - | OK |
+| tel-pod-01 | źródło | - | OK |
+| tel-pod-02 | ABCD, policzone | - | OK |
+| tel-pod-03 | ABCD, policzone | - | OK |
+| tel-pod-04 | źródło | - | OK |
+| tel-pod-05 | źródło | - | OK |
+| tel-pod-06 | ABCD, policzone | - | OK |
+| tel-pod-07 | źródło | - | OK |
+| tel-pod-08 | źródło | - | OK |
+| tel-syg-01 | ABCD, policzone | - | OK |
+| tel-syg-02 | ABCD, policzone | - | OK |
+| tel-syg-03 | źródło | - | OK |
+| tel-syg-04 | źródło | - | OK |
+| tel-syg-05 | ABCD, policzone | - | OK |
+| tel-syg-06 | ABCD, policzone | - | OK |
+| tel-syg-07 | źródło | - | OK |
+| tel-syg-08 | źródło | - | OK |
+| tel-mod-01 | źródło | - | OK |
+| tel-mod-02 | ABCD, policzone | - | OK |
+| tel-mod-03 | źródło | - | OK |
+| tel-mod-04 | źródło | - | OK |
+| tel-mod-05 | źródło | - | OK |
+| tel-mod-06 | źródło | - | OK |
+| tel-mod-07 | źródło | - | OK |
+| tel-mod-08 | ABCD, policzone | - | OK |
+| tel-med-01 | źródło | - | OK |
+| tel-med-02 | źródło | - | OK |
+| tel-med-03 | źródło | - | OK |
+| tel-med-04 | źródło | - | OK |
+| tel-med-05 | ABCD, policzone | - | OK |
+| tel-med-06 | ABCD, policzone | - | OK |
+| tel-med-07 | źródło | - | OK |
+| tel-med-08 | źródło | - | OK |
+| tel-sie-01 | źródło | - | OK |
+| tel-sie-02 | źródło | - | OK |
+| tel-sie-03 | źródło | - | OK |
+| tel-sie-04 | ABCD, policzone | - | OK |
+| tel-sie-05 | ABCD, policzone | - | OK |
+| tel-sie-06 | źródło | - | OK |
+| tel-sie-07 | źródło | - | OK |
+| tel-sie-08 | źródło | - | OK |
+| tel-dos-01 | źródło | - | OK |
+| tel-dos-02 | źródło | - | OK |
+| tel-dos-03 | źródło | - | OK |
+| tel-dos-04 | źródło | - | OK |
+| tel-dos-05 | źródło | - | OK |
+| tel-dos-06 | źródło | - | OK |
+| tel-dos-07 | źródło | - | OK |
+| tel-dos-08 | źródło | - | OK |
+| tel-kom-01 | źródło | - | OK |
+| tel-kom-02 | źródło | - | OK |
+| tel-kom-03 | źródło | - | OK |
+| tel-kom-04 | źródło | - | OK |
+| tel-kom-05 | źródło | - | OK |
+| tel-kom-06 | źródło | - | OK |
+| tel-kom-07 | źródło | - | OK |
+| tel-kom-08 | źródło | - | OK |
+| tel-rad-01 | źródło | - | OK |
+| tel-rad-02 | źródło | - | OK |
+| tel-rad-03 | źródło | - | OK |
+| tel-rad-04 | źródło | - | OK |
+| tel-rad-05 | źródło | - | OK |
+| tel-rad-06 | źródło | - | OK |
+| tel-rad-07 | źródło | - | OK |
+| tel-rad-08 | źródło | - | OK |
+| ti-pod-01 | źródło | - | OK |
+| ti-pod-03 | źródło | - | OK |
+| ti-pod-04 | ABCD, policzone | - | OK |
+| ti-pod-05 | źródło | - | OK |
+| ti-pod-06 | źródło | - | OK |
+| ti-lat-01 | KaTeX | - | OK |
+| ti-lat-02 | KaTeX | - | OK |
+| ti-lat-03 | KaTeX | - | OK |
+| ti-lat-04 | KaTeX | - | OK |
+| ti-lat-05 | KaTeX | - | OK |
+| ti-lat-06 | źródło | - | OK |
+| ti-lat-07 | źródło | - | OK |
+| ti-lat-08 | źródło | - | OK |
+| ti-lat-09 | źródło | - | OK |
+| ti-lat-10 | źródło | - | OK |
+| ti-lat-11 | źródło | - | OK |
+| ti-lat-12 | źródło | - | OK |
+| ti-lat-13 | źródło | - | OK |
+| ti-lat-14 | źródło | - | OK |
+| ti-lat-15 | źródło | - | OK |
+| ti-ark-01 | źródło | - | OK |
+| ti-ark-02 | źródło | - | OK |
+| ti-ark-03 | ABCD, policzone | - | OK |
+| ti-ark-04 | źródło | - | OK |
+| ti-ark-05 | źródło | - | OK |
+| ti-ark-06 | źródło | - | OK |
+| ti-ark-07 | źródło | - | OK |
+| ti-ark-08 | źródło | - | OK |
+| ti-ark-09 | źródło | - | OK |
+| ti-ark-10 | źródło | - | OK |
+| ti-ark-11 | sympy | 0/3 | OK |
+| ti-sql-01 | źródło | - | OK |
+| ti-sql-02 | źródło | - | OK |
+| ti-sql-03 | ABCD, policzone | - | OK |
+| ti-sql-04 | źródło | - | OK |
+| ti-sql-05 | źródło | - | OK |
+| ti-sql-06 | ABCD, policzone | - | OK |
+| ti-sql-07 | źródło | - | OK |
+| ti-sql-08 | źródło | - | OK |
+| ti-sql-09 | źródło | - | OK |
+| ti-sql-10 | źródło | - | OK |
+| ti-sql-11 | źródło | - | OK |
+| ti-sql-12 | źródło | - | OK |
+| ti-obl-01 | źródło | - | OK |
+| ti-obl-02 | ABCD, policzone | - | OK |
+| ti-obl-03 | źródło | - | OK |
+| ti-obl-05 | źródło | - | OK |
+| ti-obl-06 | źródło | - | OK |
+| ti-obl-07 | źródło | - | OK |
+| ti-obl-08 | źródło | - | OK |
+| ti-sys-01 | źródło | - | OK |
+| ti-sys-02 | ABCD, policzone | - | OK |
+| ti-sys-03 | źródło | - | OK |
+| ti-sys-04 | źródło | - | OK |
+| ti-sys-05 | źródło | - | OK |
+| ti-sys-06 | źródło | - | OK |
+| ti-sys-07 | źródło | - | OK |
+| ti-sys-08 | źródło | - | OK |
+| ti-sys-09 | źródło | - | OK |
+| ti-sys-10 | źródło | - | OK |
+| ti-sys-11 | źródło | - | OK |
+| ti-sys-12 | źródło | - | OK |
+| ti-bez-01 | źródło | - | OK |
+| ti-bez-02 | źródło | - | OK |
+| ti-bez-03 | źródło | - | OK |
+| ti-bez-04 | źródło | - | OK |
+| ti-bez-07 | źródło | - | OK |
+| ti-bez-08 | źródło | - | OK |
+| ti-bez-09 | źródło | - | OK |
+| ti-bez-10 | źródło | - | OK |
+| ti-bez-11 | źródło | - | OK |
+| ti-bez-12 | źródło | - | OK |
+| ti-bez-13 | źródło | - | OK |
+| ti-skr-01 | źródło | - | OK |
+| ti-skr-02 | źródło | - | OK |
+| ti-skr-03 | ABCD, policzone | - | OK |
+| ti-skr-04 | źródło | - | OK |
+| ti-skr-05 | źródło | - | OK |
+| ti-skr-07 | źródło | - | OK |
+| ti-skr-08 | źródło | - | OK |
+| ti-py-07 | źródło | - | OK |
+| ti-py-08 | źródło | - | OK |
+| ti-str-01 | źródło | - | OK |
+| ti-str-02 | ABCD, policzone | - | OK |
+| ti-str-07 | źródło | - | OK |
+| ti-str-08 | ABCD, policzone | - | OK |
+| ti-str-09 | ABCD, policzone | - | OK |
+| ti-str-10 | sympy | 0/3 | OK |
+| ti-str-11 | źródło | - | OK |
+| ti-str-12 | ABCD, policzone | - | OK |
+| ti-str-13 | źródło | - | OK |
+| ti-pro-01 | źródło | - | OK |
+| ti-pro-02 | źródło | - | OK |
+| ti-pro-03 | źródło | - | OK |
+| ti-pro-04 | źródło | - | OK |
+| ti-pro-05 | ABCD, policzone | - | OK |
+| ti-pro-06 | źródło | - | OK |
+| ti-pro-07 | źródło | - | OK |
+| ti-pro-08 | źródło | - | OK |
+
+Razem: 306, błędnych: 0. Policzone w sympy: 155. Pytania ABCD bez obliczeń: 146, ich klucz opiera się na źródle z opisu działu. Zapisy LaTeX: 5.
+
+Skrypt nie ocenia opisów, wskazówek ani kroków bez pola `spr`/`py`.

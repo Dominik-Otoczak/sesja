@@ -1,0 +1,5 @@
+dist/
+node_modules/
+*.jks
+*.apk
+__pycache__/
