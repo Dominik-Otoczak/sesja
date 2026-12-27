@@ -13,3 +13,7 @@ Sprawdzone tylko w wersji 1.2, nie powtórzone w 2.0: eksport i import pliku, sy
 Uwaga: emulator działał bez akceleracji i jego WebView padał nawet na jednolinijkowej stronie.
 W emulatorze pominięto test sumy kontrolnej silnika V8. APK nie był w tym celu zmieniany.
 Nie sprawdzono na fizycznym telefonie.
+
+Wersja 3.0 (2026-12-27): podpis v2 i v3 poprawny, zawartość zgodna z aktualną wersją strony.
+Nowy klucz podpisu: wersję 2.0 trzeba odinstalować, wcześniej eksportując postęp.
+Nie uruchamiano jej na emulatorze ani telefonie.

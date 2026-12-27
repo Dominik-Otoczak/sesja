@@ -126,9 +126,9 @@ const EKRANY = {
   },
   teoria(id) {
     const p = przedmiot(id); if (!p) return null;
-    return { nav: 'start', styl: barwa(id), wstecz: '#/przedmiot/' + id, tytul: 'Teoria: ' + p.skrot, html: `<p class="ekran">Wzory, metody i pułapki ze wszystkich działów. Możesz je wydrukować albo zapisać jako PDF.</p><button class="guzik jasny szeroki ekran" id="drukuj">Drukuj</button>
+    return { nav: 'start', styl: barwa(id), wstecz: '#/przedmiot/' + id, tytul: 'Teoria: ' + p.skrot, html: `<p class="ekran">Wzory, metody i pułapki ze wszystkich działów. ${window.AndroidSesja ? '' : 'Możesz je wydrukować albo zapisać jako PDF.'}</p>${window.AndroidSesja ? '' : '<button class="guzik jasny szeroki ekran" id="drukuj">Drukuj</button>'}
       ${p.dzialy.map(([d, nazwa]) => { const x = BAZA.dzialy[d]; return `<section class="skrot"><h2><a href="#/dzial/${d}">${esc(nazwa)}</a></h2>${x.teoria.map(t => `<div class="fiszka tresc">${tekst(t)}</div>`).join('')}${x.metody.map(m => `<h3>${esc(m.nazwa)}</h3><ol class="kroki">${m.kroki.map(k => `<li><div>${tekst(k)}</div></li>`).join('')}</ol>`).join('')}${x.pulapki.length ? `<h3>Pułapki</h3><ul class="pulapki">${x.pulapki.map(k => `<li><div>${tekst(k)}</div></li>`).join('')}</ul>` : ''}</section>`; }).join('')}`,
-      po: () => { $('#drukuj').onclick = () => window.print(); } };
+      po: () => { const g = $('#drukuj'); if (g) g.onclick = () => window.print(); } };
   },
   szukaj() { return { nav: 'start', wstecz: '#/', tytul: 'Szukaj', html: `<input id="fraza" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Czego szukasz" placeholder="Temat lub treść zadania"><div id="wyniki" aria-live="polite">${szukaj('')}</div>`,
     po: () => { const f = $('#fraza'); f.value = fraza; const o = () => { fraza = f.value; $('#wyniki').innerHTML = szukaj(fraza); }; f.oninput = o; if (fraza) o(); else f.focus(); } }; },
