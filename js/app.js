@@ -19,7 +19,7 @@ const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigato
 const IKONY = {
   dom: IK('M4 11l8-7 8 7v9h-5v-6H9v6H4z'), powt: IK('M5 12a7 7 0 0 1 12-5l2 2M19 4v5h-5M19 12a7 7 0 0 1-12 5l-2-2M5 20v-5h5'),
   proba: IK('M7 3h10v18H7zM10 8h4M10 12h4M10 16h2'), profil: IK('M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c1-5 4-6 8-6s7 1 8 6'),
-  lupa: IK('M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5L20 20'), cel: IK('M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z'), blysk: IK('M13 3L5 14h6l-1 7 8-11h-6z'),
+  karty: IK('M4 8h12v12H4zM8 8V4h12v12h-4'), lupa: IK('M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13zM15.5 15.5L20 20'), cel: IK('M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z'), blysk: IK('M13 3L5 14h6l-1 7 8-11h-6z'),
   ksiazka: IK('M4 5c3-1 6-1 8 1 2-2 5-2 8-1v13c-3-1-6-1-8 1-2-2-5-2-8-1zM12 6v13'), ptaszek: IK('M5 13l4 4L19 7'), gwiazda: IK('M12 4l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z'),
   puchar: IK('M8 4h8v6a4 4 0 0 1-8 0zM8 6H4c0 3 1 5 4 5M16 6h4c0 3-1 5-4 5M12 14v4M8 20h8'), start: IK('M8 5l11 7-11 7z'), x: IK('M6 6l12 12M18 6L6 18'), ogien: IK('M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 1-3-1-5 1-9z'), wstecz: IK('M15 5l-7 7 7 7'), zarowka: IK('M9 18h6M10 21h4M12 3a6 6 0 0 0-3 11v1h6v-1a6 6 0 0 0-3-11z')
 };
@@ -67,6 +67,23 @@ const slabe = id => Object.values(INDEKS).filter(w => (!id || w.p.id === id) && 
 const najslabsze = id => losuj(slabe(id)).sort((a, b) => WAGA[ocena(a)] - WAGA[ocena(b)]).slice(0, 8);
 // Szybka piątka: po jednym zadaniu bez pisania kodu z pięciu losowych przedmiotów
 const piatka = () => losuj(BAZA.przedmioty).map(p => losuj(zadaniaPrzedmiotu(p).filter(z => rodzaj(z) !== 'kod'))[0]).filter(Boolean).slice(0, 5);
+// Fiszki: numer karty w dziale jest częścią id, więc nowe karty dopisuje się na końcu listy
+const KARTY = BAZA.przedmioty.flatMap(p => p.dzialy.flatMap(([d, nazwa]) => (BAZA.lekcje[d] || { f: [] }).f.map(([q, a], i) => ({ id: `${d}.${i + 1}`, d, p, nazwa, q, a }))));
+const kartaCzeka = k => { const f = P.stan.fiszki[k.id]; return !!f && f.nast <= P.dzien(); }, kartaNowa = k => !P.stan.fiszki[k.id];
+const talia = t => [...losuj(t.filter(kartaCzeka)), ...t.filter(kartaNowa)].slice(0, 15); // zaległe najpierw, potem nowe w kolejności działów
+
+// Szacunek wyniku: umiejętność w każdym typie z egzaminu, a gdy są próby, głównie średnia z trzech ostatnich
+const TYPY = { 'potega-C': 'Potęga liczby zespolonej', 'pierwiastki-C': 'Pierwiastki zespolone', 'rownanie-C': 'Równanie zespolone', wielomian: 'Wielomiany', ulamki: 'Ułamki proste', macierzowe: 'Równanie macierzowe', wyznacznik: 'Wyznaczniki', uklad: 'Układ równań', parametr: 'Układ lub rząd z parametrem', wlasne: 'Wartości i wektory własne', slad: 'Ślad potęgi macierzy', sferyczne: 'Współrzędne sferyczne', wektorowy: 'Iloczyn wektorowy', czworoscian: 'Objętość czworościanu', kat: 'Kąt między płaszczyznami', 'punkt-prosta': 'Odległość punktu od prostej', skosne: 'Proste skośne', 'pole-trojkata': 'Pole trójkąta', rzut: 'Rzut punktu', prostopadle: 'Proste prostopadłe',
+  pochodna: 'Pochodna złożenia', 'calka-czesci': 'Całka przez części', hospital: 'De l’Hospital', 'ciag-e': 'Granica ciągu typu e', 'dlugosc-krzywej': 'Długość krzywej', pole: 'Pole między krzywymi', mieszana: 'Pochodna mieszana', 'ekstrema-2zm': 'Ekstrema dwóch zmiennych', 'monotonicznosc-wypuklosc': 'Rosnąca i wypukła', asymptoty: 'Asymptoty', 'calka-oznaczona': 'Całka oznaczona' };
+const grupa = (p, t) => { const z = zadaniaPrzedmiotu(p).filter(q => q.typ === t); return p.egzamin.typy.includes(t) ? z : p.dzialy.some(d => d[0] === t) ? zadaniaDzialu(t) : []; };
+const nazwaGrupy = (p, t) => TYPY[t] || (p.dzialy.find(d => d[0] === t) || [t, t])[1];
+function szacunek(p) {
+  const e = p.egzamin, lista = e.uklad ? e.uklad.map(([d, n, pkt]) => [d, n * pkt]) : (e.typy.length ? e.typy : p.dzialy.map(d => d[0])).map(t => [t, 1]), waga = lista.reduce((s, x) => s + x[1], 0);
+  const grupy = lista.map(([t, w]) => { const z = grupa(p, t), r = z.filter(ocena); return { t, w: w / waga, ruszone: r.length, u: r.reduce((s, q) => s + WAGA[ocena(q)], 0) / Math.max(Math.min(3, z.length), r.length, 1) }; });
+  const zadania = grupy.reduce((s, g) => s + g.w * g.u, 0), pr = P.stan.proby.filter(x => x.przedmiot === p.id && x.max > 0).slice(-3), proby = pr.length ? pr.reduce((s, x) => s + x.pkt / x.max, 0) / pr.length : null;
+  return { u: proby === null ? zadania : 0.7 * proby + 0.3 * zadania, zadania, proby, ile: pr.length, grupy: grupy.sort((a, b) => b.w * (1 - b.u) - a.w * (1 - a.u)) };
+}
+const werdykt = s => !s.ile ? 'Zrób próbę, żeby to sprawdzić' : s.ile >= 2 && s.proby >= 0.9 && s.u >= 0.85 ? 'Gotowy na najwyższą ocenę' : s.u >= 0.7 ? 'Zdasz, ale jest co poprawiać' : s.u >= 0.5 ? 'Blisko progu, ćwicz dalej' : 'Jeszcze nie jesteś gotowy';
 const prosto = s => s.toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const SPIS = Object.values(INDEKS).map(w => ({ w, t: prosto([w.nazwa, w.p.nazwa, w.z.nazwa || '', w.z.polecenie, w.z.wzor || ''].join(' ')) }));
 function szukaj(q) {
@@ -98,8 +115,8 @@ const EKRANY = {
       <section class="plan"><div><strong>Plan na dziś</strong><span>${pl.zrobione} z ${pl.cel} zadań</span></div>${pasek(pl.cel ? pl.zrobione / pl.cel : 1, 'Plan na dziś')}</section>
       ${IOS && !IKONA ? `<section class="przypomnij" id="ios"><span><strong>Dodaj Sesję do ekranu, zanim zaczniesz</strong>W Safari kliknij Udostępnij, potem „Do ekranu początkowego”. Otwieraj ją z ikony: postęp z Safari tam nie przejdzie, a w samym Safari może zniknąć po tygodniu przerwy.</span></section>` : ''}
       ${pl.powt ? `<a class="przypomnij" href="#/powtorka">${IKONY.powt}<span><strong>Powtórka</strong>${pl.powt} ${odmien(pl.powt, 'zadanie czeka', 'zadania czekają', 'zadań czeka')}</span></a>` : ''}
-      ${n ? `<a class="dalej" style="${barwa(n.p.id)}" href="#/lekcja/${n.d}/${n.k + 1}"><small>${esc(n.p.nazwa)}</small><strong>${esc(n.nazwa)}</strong><span class="guzik">Zacznij lekcję ${n.k + 1}</span></a>` : '<p class="pusto">Wszystkie lekcje zrobione. Zostały powtórki i próby.</p>'}
-      <div class="rzad skroty"><a class="guzik jasny" href="#/mix">${IKONY.blysk}Szybka piątka</a><a class="guzik jasny" href="#/slabe">${IKONY.cel}Słabe punkty</a></div>
+      ${n ? `<a class="dalej" style="${barwa(n.p.id)}" href="${n.k || P.stan.lekcje[n.d] ? `#/lekcja/${n.d}/${n.k + 1}` : '#/nauka/' + n.d}"><small>${esc(n.p.nazwa)}</small><strong>${esc(n.nazwa)}</strong><span class="guzik">${n.k || P.stan.lekcje[n.d] ? `Zacznij zestaw ${n.k + 1}` : 'Zacznij od lekcji'}</span></a>` : '<p class="pusto">Wszystkie zestawy zrobione. Zostały powtórki i próby.</p>'}
+      <div class="rzad skroty"><a class="guzik jasny" href="#/mix">${IKONY.blysk}Szybka piątka</a><a class="guzik jasny" href="#/slabe">${IKONY.cel}Słabe punkty</a><a class="guzik jasny" href="#/fiszki">${IKONY.karty}Fiszki</a><a class="guzik jasny" href="#/gotowosc">${IKONY.puchar}Czy zdam?</a></div>
       <h2>Przedmioty</h2><ul class="przedmioty">${poTerminie().map(p => { const g = gotowosc(p); return `<li><a style="${barwa(p.id)}" href="#/przedmiot/${p.id}"><span class="znak" aria-hidden="true">${ZNAK[p.id]}</span><span class="opis"><strong>${esc(p.nazwa)}</strong><small>${esc(ileDni(p))}</small>${pasek(g, 'Opanowanie')}</span><b>${proc(g)}</b></a></li>`; }).join('')}</ul>` };
   },
   przedmiot(id) {
@@ -109,7 +126,7 @@ const EKRANY = {
       <details class="szczegoly"><summary>Forma i zasady</summary><p>${esc(p.forma)}.</p><p>${t ? `Termin: ${dataPl(t)}, ${p.termin === t ? esc(p.terminOpis) : t.slice(11)}.` : `Termin nieznany (${esc(p.terminOpis)}). Wpiszesz go w Profilu.`}${p.poprawa ? ` II termin: ${esc(p.poprawa)}.` : ''}</p>
         ${p.arkusze ? `<p><a href="${esc(p.arkusze)}" target="_blank" rel="noopener">Prawdziwe arkusze na Drive</a>. Zostaw je na próbę od 25 stycznia.</p>` : ''}</details>
       ${p.uwaga ? `<p class="uwaga">${esc(p.uwaga)}</p>` : ''}
-      <div class="rzad skroty"><a class="guzik jasny" href="#/teoria/${id}">${IKONY.ksiazka}Cała teoria</a><a class="guzik jasny" href="#/slabe/${id}">${IKONY.cel}Słabe punkty</a></div>
+      <div class="rzad skroty"><a class="guzik jasny" href="#/teoria/${id}">${IKONY.ksiazka}Cała teoria</a><a class="guzik jasny" href="#/slabe/${id}">${IKONY.cel}Słabe punkty</a><a class="guzik jasny" href="#/fiszki/${id}">${IKONY.karty}Fiszki</a><a class="guzik jasny" href="#/gotowosc/${id}">${IKONY.puchar}Czy zdam?</a></div>
       ${p.dzialy.map(([d, nazwa], i) => sciezka(d, nazwa, i, akt)).join('')}
       <a class="guzik meta" href="#/proba/${id}">Próbny egzamin</a>`,
       po: () => { const a = $('.wezel.teraz'); if (a && akt && (akt.k || akt.d !== p.dzialy[0][0])) a.scrollIntoView({ block: 'center' }); } };
@@ -118,6 +135,7 @@ const EKRANY = {
     const d = BAZA.dzialy[id]; if (!d) return null; const p = przedmiot(d.przedmiot), nazwa = p.dzialy.find(x => x[0] === id)[1];
     return { nav: 'start', styl: barwa(p.id), wstecz: '#/przedmiot/' + p.id, tytul: nazwa, html: `
       ${d.uwaga ? `<p class="uwaga">${esc(d.uwaga)}</p>` : ''}
+      ${BAZA.lekcje[id] ? `<div class="rzad skroty"><a class="guzik jasny" href="#/nauka/${id}">${IKONY.ksiazka}Lekcja od zera</a><a class="guzik jasny" href="#/fiszki/${id}">${IKONY.karty}Fiszki</a></div>` : ''}
       <h2>Teoria</h2>${d.teoria.map(t => `<div class="fiszka tresc">${tekst(t)}</div>`).join('')}
       ${d.metody.map(m => `<h2>${esc(m.nazwa)}</h2><ol class="kroki">${m.kroki.map(k => `<li><div>${tekst(k)}</div></li>`).join('')}</ol>`).join('')}
       ${d.pulapki.length ? `<h2>Pułapki</h2><ul class="pulapki">${d.pulapki.map(k => `<li><div>${tekst(k)}</div></li>`).join('')}</ul>` : ''}
@@ -135,6 +153,29 @@ const EKRANY = {
   mix() { return sesja(piatka(), '#/', null, 'Piątka zrobiona'); },
   slabe(id) { const p = id && przedmiot(id), t = najslabsze(p && id), w = p ? '#/przedmiot/' + id : '#/';
     return t.length ? sesja(t, w, null, 'Słabe punkty przećwiczone') : { nav: 'start', styl: p ? barwa(id) : '', wstecz: w, tytul: 'Słabe punkty', html: '<p class="pusto">Na razie nie ma czego poprawiać. Trafią tu zadania zrobione źle albo z podpowiedzią.</p>' }; },
+  nauka(d) { return BAZA.lekcje[d] ? { sesja: true, styl: barwa(BAZA.dzialy[d].przedmiot), html: '<div id="ses"></div>', po: () => nauka(d) } : null; },
+  fiszki(id) {
+    const p = id && przedmiot(id), dz = id && BAZA.dzialy[id];
+    if (dz) { const t = KARTY.filter(k => k.d === id); return t.length ? { sesja: true, styl: barwa(dz.przedmiot), html: '<div id="ses"></div>', po: () => fiszki(t, '#/dzial/' + id) } : null; }
+    if (id && !p) return null;
+    const moje = p && KARTY.filter(k => k.p === p), t = p && talia(moje);
+    if (p && t.length) return { sesja: true, styl: barwa(id), html: '<div id="ses"></div>', po: () => fiszki(t, '#/fiszki') };
+    if (p) return { nav: 'powtorki', styl: barwa(id), wstecz: '#/fiszki', tytul: 'Fiszki: ' + p.skrot, html: '<p class="pusto">Na dziś wszystkie fiszki z tego przedmiotu zrobione. Najbliższe wrócą, gdy przyjdzie ich dzień.</p>' };
+    const czeka = KARTY.filter(kartaCzeka).length, nowe = KARTY.filter(kartaNowa).length;
+    return { nav: 'powtorki', wstecz: '#/', tytul: 'Fiszki', html: `<section class="naglowek zwykly"><div class="duze"><b>${czeka}</b><span>do powtórki</span></div><div class="duze"><b>${nowe}</b><span>nowych</span></div><div class="duze"><b>${KARTY.length}</b><span>razem</span></div></section>
+      <p>Odpowiedz w głowie, dopiero potem odsłoń kartę. Fiszki, które umiesz, wracają coraz rzadziej. Pozostałe wracają następnego dnia.</p>
+      <ul class="przedmioty">${poTerminie().map(q => { const k = KARTY.filter(x => x.p === q), c = k.filter(kartaCzeka).length, u = k.filter(x => (P.stan.fiszki[x.id] || { p: 0 }).p >= 2).length; return `<li><a style="${barwa(q.id)}" href="#/fiszki/${q.id}"><span class="znak" aria-hidden="true">${ZNAK[q.id]}</span><span class="opis"><strong>${esc(q.nazwa)}</strong><small>${c ? `${c} do powtórki, ` : ''}utrwalone ${u} z ${k.length}</small>${pasek(u / k.length, 'Utrwalone fiszki')}</span></a></li>`; }).join('')}</ul>` };
+  },
+  gotowosc(id) {
+    const p = id && przedmiot(id); if (id && !p) return null;
+    if (!p) return { nav: 'proby', wstecz: '#/', tytul: 'Czy zdam?', html: `<p>Szacunek na podstawie Twoich ostatnich prób i zadań. To nie jest obietnica wyniku.</p><ul class="przedmioty">${poTerminie().map(q => { const s = szacunek(q); return `<li><a style="${barwa(q.id)}" href="#/gotowosc/${q.id}"><span class="znak" aria-hidden="true">${ZNAK[q.id]}</span><span class="opis"><strong>${esc(q.nazwa)}</strong><small>${werdykt(s)}</small>${pasek(s.u, 'Szacowany wynik')}</span><b>${proc(s.u)}</b></a></li>`; }).join('')}</ul>` };
+    const s = szacunek(p), slabeG = s.grupy.filter(g => g.u < 1);
+    return { nav: 'proby', styl: barwa(id), wstecz: '#/gotowosc', tytul: 'Czy zdam: ' + p.skrot, html: `<section class="naglowek"><div class="duze"><b>${proc(s.u)}</b><span>szacowany wynik</span></div><div class="duze"><b>${s.proby === null ? '?' : proc(s.proby)}</b><span>${s.ile ? `średnia z ${s.ile} ${odmien(s.ile, 'próby', 'prób', 'prób')}` : 'nie było prób'}</span></div></section>
+      <h2>${werdykt(s)}</h2><p>${s.ile ? 'Szacunek to w 70% wynik ostatnich prób, a w 30% oceny z zadań.' : 'Na razie liczę tylko oceny z zadań. Bez próby na czas ten wynik niewiele mówi.'} Prawdziwy egzamin może mieć inne zadania.</p>
+      <a class="guzik szeroki" href="#/proba/${id}">Zrób próbny egzamin</a>
+      ${slabeG.length ? `<h2>Tu tracisz najwięcej</h2><ul class="lista">${slabeG.slice(0, 6).map(g => `<li><a href="#/typ/${id}/${g.t}"><span class="wz">${esc(nazwaGrupy(p, g.t))}</span><b>${g.ruszone ? proc(g.u) : 'nie zaczęte'}</b></a></li>`).join('')}</ul><p class="drobne">Kliknij, żeby poćwiczyć tylko ten typ.</p>` : '<p class="pusto">Każdy typ masz opanowany. Zostały próby na czas.</p>'}` };
+  },
+  typ(id, t) { const p = przedmiot(id), z = p ? grupa(p, t) : [], w = q => ocena(q) ? WAGA[ocena(q)] : 0.25; return z.length ? sesja(losuj(z).sort((a, b) => w(a) - w(b)).slice(0, 5), '#/gotowosc/' + id, null, 'Typ przećwiczony') : null; },
   lekcja(d, nr) { const l = BAZA.dzialy[d] && lekcje(d)[nr - 1]; return l ? sesja(l, '#/przedmiot/' + BAZA.dzialy[d].przedmiot, { d, k: +nr }) : null; },
   sprawdzian(d) { const z = zadaniaDzialu(d); return z.length ? sesja(losuj(z).slice(0, 5), '#/przedmiot/' + BAZA.dzialy[d].przedmiot, null, 'Sprawdzian zaliczony') : null; },
   zadanie(id) { const w = INDEKS[id]; return w ? sesja([w.z], '#/dzial/' + w.dzial) : null; },
@@ -173,10 +214,11 @@ function sciezka(d, nazwa, i, akt) {
   const M = l.length + 1, wszystko = l.every(zrobiona), px = X(l.length) - 34; // na końcu ścieżki sprawdzian z działu
   const linia = Array.from({ length: M - 1 }).map((_, k) => `M${X(k)} ${k * H + 42}C${X(k)} ${k * H + 92} ${X(k + 1)} ${k * H + 88} ${X(k + 1)} ${(k + 1) * H + 42}`).join('');
   return `<section class="dzial"><header><div><small>Zagadnienie ${i + 1}</small><h2>${esc(nazwa)}</h2><small>${z} z ${n} ${odmien(n, 'zadania', 'zadań', 'zadań')}</small></div><a href="#/dzial/${d}">${IKONY.ksiazka}Teoria</a></header>
+    ${BAZA.lekcje[d] ? `<a class="od-zera${P.stan.lekcje[d] ? ' ok' : ''}" href="#/nauka/${d}">${P.stan.lekcje[d] ? IKONY.ptaszek : IKONY.zarowka}<span><strong>Lekcja od zera</strong>${P.stan.lekcje[d] ? 'Przerobiona, możesz wrócić' : 'Wytłumaczenie i przykład'}</span></a>` : ''}
     <div class="droga" style="height:${M * H + 8}px"><svg viewBox="0 0 320 ${M * H}" height="${M * H}" aria-hidden="true"><path d="${linia}"/></svg>
     ${l.map((t, k) => { const teraz = akt && akt.d === d && akt.k === k, ok = zrobiona(t), wz = t.every(q => ocena(q) === 'umiem'), prawa = X(k) <= 160;
-      return `<a class="wezel${ok ? ' ok' : ''}${teraz ? ' teraz' : ''}" style="left:${X(k) - 34}px;top:${k * H + 8}px" href="#/lekcja/${d}/${k + 1}" aria-label="Lekcja ${k + 1}, ${t.length} ${odmien(t.length, 'zadanie', 'zadania', 'zadań')}${ok ? ', zrobiona' : ''}">${wz ? IKONY.gwiazda : ok ? IKONY.ptaszek : teraz ? IKONY.start : `<span>${k + 1}</span>`}</a>
-        <span class="podpis${prawa ? '' : ' lewy'}" style="top:${k * H + 22}px;${prawa ? `left:${X(k) + 46}px` : `right:${320 - X(k) + 46}px`}" aria-hidden="true"><b>${teraz ? 'Zacznij' : 'Lekcja ' + (k + 1)}</b>${t.length} ${odmien(t.length, 'zadanie', 'zadania', 'zadań')}</span>`; }).join('')}
+      return `<a class="wezel${ok ? ' ok' : ''}${teraz ? ' teraz' : ''}" style="left:${X(k) - 34}px;top:${k * H + 8}px" href="#/lekcja/${d}/${k + 1}" aria-label="Zestaw ${k + 1}, ${t.length} ${odmien(t.length, 'zadanie', 'zadania', 'zadań')}${ok ? ', zrobiony' : ''}">${wz ? IKONY.gwiazda : ok ? IKONY.ptaszek : teraz ? IKONY.start : `<span>${k + 1}</span>`}</a>
+        <span class="podpis${prawa ? '' : ' lewy'}" style="top:${k * H + 22}px;${prawa ? `left:${X(k) + 46}px` : `right:${320 - X(k) + 46}px`}" aria-hidden="true"><b>${teraz ? 'Zacznij' : 'Zestaw ' + (k + 1)}</b>${t.length} ${odmien(t.length, 'zadanie', 'zadania', 'zadań')}</span>`; }).join('')}
     <a class="wezel puchar${wszystko ? ' ok' : ''}" style="left:${px}px;top:${l.length * H + 8}px" href="#/sprawdzian/${d}" aria-label="Sprawdzian: ${esc(nazwa)}">${IKONY.puchar}</a><span class="podpis${px <= 126 ? '' : ' lewy'}" style="top:${l.length * H + 22}px;${px <= 126 ? `left:${px + 80}px` : `right:${286 - px + 46}px`}" aria-hidden="true"><b>Sprawdzian</b>losowe zadania</span></div></section>`;
 }
 
@@ -241,12 +283,13 @@ function sesja(zadania, powrot, info, tytul) {
 function krok(s) {
   if (!s.kolejka.length) return koniec(s);
   const z = s.kolejka[0], w = INDEKS[z.id], r = rodzaj(z), powrotne = z.id in s.wyniki, SZKIC = 'sesja-szkic-' + z.id, el = $('#ses');
-  let proby = 0, pomoc = false;
+  const jestKrok = () => r === 'wynik' && z.kroki && kroki < z.kroki.length - 1; // ostatni krok zawiera wynik, więc zostaje dla Ciebie
+  let proby = 0, pomoc = false, kroki = 0;
   $('#app').setAttribute('style', barwa(w.p.id));
-  el.innerHTML = `<header class="ses-g"><a href="${s.powrot}" aria-label="Zakończ">${IKONY.x}</a><div class="pasek" role="img" aria-label="Postęp lekcji: ${s.zrobione} z ${s.ile}"><i style="width:${proc(s.zrobione / s.ile)}"></i></div><span>${s.zrobione}/${s.ile}</span></header>
+  el.innerHTML = `<header class="ses-g"><a href="${s.powrot}" aria-label="Zakończ">${IKONY.x}</a><div class="pasek" role="img" aria-label="Postęp zestawu: ${s.zrobione} z ${s.ile}"><i style="width:${proc(s.zrobione / s.ile)}"></i></div><span>${s.zrobione}/${s.ile}</span></header>
     <div class="ses-t" id="tresc"><p class="etykieta">${powrotne ? 'Poprawka · ' : ''}${esc(w.nazwa)}</p>${trescZadania(z)}
       <form id="odp">${pole('wpis', z)}</form><p id="werdykt" role="status"></p>
-      ${z.wskazowka ? `<div id="wskT" hidden class="wskazowka tresc">${tekst(z.wskazowka)}</div>` : ''}<div id="reszta"></div></div>
+      ${z.wskazowka ? `<div id="wskT" hidden class="wskazowka tresc">${tekst(z.wskazowka)}</div>` : ''}<ol id="krokiT" class="kroki" hidden></ol><div id="reszta"></div></div>
     <footer class="ses-d" id="dol"></footer>`;
   ozyw('wpis', z);
   if (r === 'kod') { try { $('#wpis').value = localStorage.getItem(SZKIC) || ''; } catch (e) { /* tryb prywatny */ }
@@ -255,10 +298,11 @@ function krok(s) {
   const klik = (id, f) => { const b = $('#' + id); if (b) b.onclick = f; };
   const komunikat = (t, k = '') => { const v = $('#werdykt'); v.className = k; v.textContent = t; };
   function pytaj() {
-    dol('', `<div class="rzad">${z.wskazowka && !pomoc ? `<button class="guzik jasny" id="wsk">${IKONY.zarowka}Wskazówka</button>` : ''}${r === 'abcd' ? '' : '<button class="guzik jasny" id="kartka">Na kartce</button>'}</div><button class="guzik szeroki" id="sprawdz">${r === 'kod' ? 'Kod napisany' : 'Sprawdź'}</button>`);
+    dol('', `<div class="rzad waski">${z.wskazowka && $('#wskT').hidden ? `<button class="guzik jasny" id="wsk">${IKONY.zarowka}Wskazówka</button>` : ''}${jestKrok() ? `<button class="guzik jasny" id="krok">Krok ${kroki + 1}</button>` : ''}${r === 'abcd' ? '' : '<button class="guzik jasny" id="kartka">Na kartce</button>'}</div><button class="guzik szeroki" id="sprawdz">${r === 'kod' ? 'Kod napisany' : 'Sprawdź'}</button>`);
     klik('wsk', () => { pomoc = true; $('#wskT').hidden = false; pytaj(); $('#wskT').scrollIntoView({ block: 'nearest' }); });
-    klik('kartka', () => sam()); klik('sprawdz', sprawdz);
+    klik('krok', krokDalej); klik('kartka', () => sam()); klik('sprawdz', sprawdz);
   }
+  function krokDalej() { pomoc = true; const k = $('#krokiT'); k.hidden = false; k.insertAdjacentHTML('beforeend', `<li><div>${tekst(z.kroki[kroki++].t)}</div></li>`); pytaj(); k.lastElementChild.scrollIntoView({ block: 'nearest' }); }
   function sprawdz() {
     if (r === 'kod') { if ($('#wpis').value.replace(/\s/g, '').length < z.minZnakow) return komunikat('To za mało na próbę. Napisz całość, nawet z błędami.'); komunikat(''); return sam(); }
     const o = ocenWynik('wpis', z); if (o.stan === 'blad' || o.stan === 'blisko') return komunikat(o.info);
@@ -271,18 +315,18 @@ function krok(s) {
       klik('nast', () => dalej(true));
     } else if (r === 'abcd') {
       zapisz('nie'); odslon(o.wybor);
-      dol('zle', `<p id="ocena"><strong>${o.ulamek ? 'Częściowo dobrze' : 'Tym razem źle'}</strong><span>wróci na końcu lekcji</span></p><button class="guzik szeroki" id="nast">Dalej</button>`); klik('nast', () => dalej(false));
+      dol('zle', `<p id="ocena"><strong>${o.ulamek ? 'Częściowo dobrze' : 'Tym razem źle'}</strong><span>wróci na końcu zestawu</span></p><button class="guzik szeroki" id="nast">Dalej</button>`); klik('nast', () => dalej(false));
     } else {
-      dol('zle', `<p id="ocena"><strong>Jeszcze nie</strong><span>znajdź błąd, zanim zajrzysz</span></p><div class="rzad"><button class="guzik jasny" id="pokaz">Pokaż rozwiązanie</button></div><button class="guzik szeroki" id="znowu">Spróbuj ponownie</button>`);
-      klik('znowu', () => { pytaj(); $('#wpis').focus(); });
-      klik('pokaz', () => { zapisz('nie'); odslon(); dol('zle', '<p id="ocena"><strong>Przejdź przez kroki</strong><span>wróci na końcu lekcji</span></p><button class="guzik szeroki" id="nast">Dalej</button>'); klik('nast', () => dalej(false)); });
+      dol('zle', `<p id="ocena"><strong>Jeszcze nie</strong><span>znajdź błąd, zanim zajrzysz</span></p><div class="rzad"><button class="guzik jasny" id="pokaz">Pokaż rozwiązanie</button>${jestKrok() ? '<button class="guzik jasny" id="krok">Tylko następny krok</button>' : ''}</div><button class="guzik szeroki" id="znowu">Spróbuj ponownie</button>`);
+      klik('krok', krokDalej); klik('znowu', () => { pytaj(); $('#wpis').focus(); });
+      klik('pokaz', () => { zapisz('nie'); odslon(); dol('zle', '<p id="ocena"><strong>Przejdź przez kroki</strong><span>wróci na końcu zestawu</span></p><button class="guzik szeroki" id="nast">Dalej</button>'); klik('nast', () => dalej(false)); });
     }
   }
   function sam() { // samoocena: kod i zadania na kartce
     odslon(); dol('', `<p id="ocena"><strong>Jak Ci poszło?</strong></p><div class="oceny">${[['nie', 'Źle', 'jutro'], ['prawie', 'Prawie', 'za 3 dni'], ['umiem', 'Dobrze', 'za 7 dni']].map(([k, n, t]) => `<button data-ocena="${k}">${n}<small>${t}</small></button>`).join('')}</div>`);
     el.querySelectorAll('[data-ocena]').forEach(b => b.onclick = () => { zapisz(b.dataset.ocena); dalej(b.dataset.ocena !== 'nie'); });
   }
-  const odslon = wybor => { $('#reszta').innerHTML = rozwiazanie(z, wybor); $('#reszta').scrollIntoView({ block: 'start' }); };
+  const odslon = wybor => { $('#krokiT').hidden = true; $('#reszta').innerHTML = rozwiazanie(z, wybor); $('#reszta').scrollIntoView({ block: 'start' }); };
   // Ocena liczy się z pierwszego podejścia. Poprawka na końcu lekcji daje tylko punkty.
   function zapisz(oc) { const xp = powrotne ? 5 : XP[oc]; if (!powrotne) { s.wyniki[z.id] = oc; P.ocen(z.id, oc); } P.dodajXp(xp); s.xp += xp; ostrzez(); return xp; }
   function dalej(ok) { s.kolejka.shift(); if (ok) s.zrobione++; else s.kolejka.push(z); krok(s); }
@@ -292,10 +336,55 @@ function krok(s) {
 function koniec(s) {
   const w = Object.values(s.wyniki), dobre = w.filter(x => x === 'umiem').length, l = s.info && lekcje(s.info.d), d = seria(), p = s.info && przedmiot(BAZA.dzialy[s.info.d].przedmiot), n = p && nastepna(p);
   const cel = l && l[s.info.k] ? `#/lekcja/${s.info.d}/${s.info.k + 1}` : n && s.info.d !== n.d ? `#/lekcja/${n.d}/${n.k + 1}` : null;
-  $('#ses').innerHTML = `<div class="ses-t meta-ekran"><div class="medal">${dobre === w.length ? IKONY.gwiazda : IKONY.ptaszek}</div><h1>${s.tytul || s.info ? s.tytul || 'Lekcja zrobiona' : s.ile > 1 ? 'Powtórka zrobiona' : 'Zadanie zrobione'}</h1>
+  $('#ses').innerHTML = `<div class="ses-t meta-ekran"><div class="medal">${dobre === w.length ? IKONY.gwiazda : IKONY.ptaszek}</div><h1>${s.tytul || s.info ? s.tytul || 'Zestaw zrobiony' : s.ile > 1 ? 'Powtórka zrobiona' : 'Zadanie zrobione'}</h1>
     <section class="naglowek zwykly"><div class="duze"><b>${dobre}/${w.length}</b><span>za pierwszym razem</span></div><div class="duze"><b>+${s.xp}</b><span>punktów</span></div><div class="duze"><b>${d}</b><span>${odmien(d, 'dzień', 'dni', 'dni')} z rzędu</span></div></section>
     ${dobre < w.length ? '<p>Zadania z błędem lub podpowiedzią same wrócą w powtórkach.</p>' : ''}</div>
-    <footer class="ses-d">${cel ? `<a class="guzik szeroki" href="${cel}">Następna lekcja</a>` : ''}<a class="guzik ${cel ? 'jasny ' : ''}szeroki" id="wroc" href="${s.powrot}">${s.info ? 'Wróć na ścieżkę' : 'Wróć'}</a></footer>`;
+    <footer class="ses-d">${cel ? `<a class="guzik szeroki" href="${cel}">Następny zestaw</a>` : ''}<a class="guzik ${cel ? 'jasny ' : ''}szeroki" id="wroc" href="${s.powrot}">${s.info ? 'Wróć na ścieżkę' : 'Wróć'}</a></footer>`;
+}
+
+/* ---------- lekcja od zera ---------- */
+const naglowekSes = (powrot, k, n, co) => `<header class="ses-g"><a href="${powrot}" aria-label="Zakończ">${IKONY.x}</a><div class="pasek" role="img" aria-label="${co}: ${k} z ${n}"><i style="width:${proc(k / n)}"></i></div><span>${k}/${n}</span></header>`;
+function nauka(d) {
+  const L = BAZA.lekcje[d], w = przedmiot(BAZA.dzialy[d].przedmiot), nazwa = w.dzialy.find(x => x[0] === d)[1], powrot = '#/przedmiot/' + w.id, n = L.cz.length + 2, el = $('#ses');
+  let k = 0;
+  const rama = (tresc, dol) => { el.innerHTML = `${naglowekSes(powrot, k, n, 'Postęp lekcji')}<div class="ses-t" id="tresc"><p class="etykieta">${esc(nazwa)}</p>${tresc}</div><footer class="ses-d" id="dol">${dol}</footer>`;
+    const b = $('#nast'), c = $('#cofnij'); if (b) b.onclick = () => { k++; rysujCzesc(); }; if (c) c.onclick = () => { k--; rysujCzesc(); }; };
+  const dalej = `<div class="rzad pary">${'<button class="guzik jasny" id="cofnij">Wstecz</button>'}<button class="guzik" id="nast">Dalej</button></div>`, pierwszy = '<button class="guzik szeroki" id="nast">Dalej</button>';
+  function rysujCzesc() {
+    if (k < L.cz.length) { const [t, p, kodC] = L.cz[k]; return rama(`<h1 class="temat">${tekst(t)}</h1><div class="tresc wyklad">${tekst(p)}</div>${kodC ? kod(kodC) : ''}`, k ? dalej : pierwszy); }
+    if (k === L.cz.length) { // przykład: kroki odsłaniane po jednym
+      const e = L.prz; let i = 0; rama(`<h1 class="temat">Przykład</h1><div class="tresc wyklad">${tekst(e.tr)}</div><p class="drobne">Zanim odsłonisz krok, pomyśl, co byś zrobił.</p><ol class="kroki" id="krokiP"></ol><div id="kodP"></div>`, '');
+      const pokaz = () => { $('#krokiP').insertAdjacentHTML('beforeend', `<li><div>${tekst(e.kroki[i++])}</div></li>`); if (i === e.kroki.length && (e.kod || e.kodP)) $('#kodP').innerHTML = kod(e.kod || e.kodP) + (e.kod ? `<p>Program wypisze:</p>${kod(e.wy)}` : ''); stopka(); $('#krokiP').lastElementChild.scrollIntoView({ block: 'nearest' }); };
+      const stopka = () => { $('#dol').innerHTML = i < e.kroki.length ? `<button class="guzik szeroki" id="odslonKrok">${i ? 'Następny krok' : 'Pierwszy krok'}</button>` : dalej; if (i < e.kroki.length) $('#odslonKrok').onclick = pokaz; else { $('#nast').onclick = () => { k++; rysujCzesc(); }; $('#cofnij').onclick = () => { k--; rysujCzesc(); }; } };
+      return stopka(); }
+    if (k === L.cz.length + 1) { const [q, op, dl] = L.py;
+      rama(`<h1 class="temat">Sprawdź się</h1><div class="polecenie tresc">${tekst(q)}</div><div class="opcje">${losuj(op.map((o, j) => [o, j])).map(([o, j]) => `<button class="opcja odp" data-j="${j}"><span>${tekst(o)}</span></button>`).join('')}</div><div id="reszta" role="status"></div>`, '<button class="guzik jasny szeroki" id="cofnij">Wstecz</button>');
+      el.querySelectorAll('.odp').forEach(b => b.onclick = () => { const ok = b.dataset.j === '0'; el.querySelectorAll('.odp').forEach(x => { x.disabled = true; if (x.dataset.j === '0') x.classList.add('dobra'); else if (x === b) x.classList.add('zla'); });
+        $('#reszta').innerHTML = `<div class="fiszka tresc">${tekst(dl)}</div>`; const s = $('#dol'); s.className = 'ses-d ' + (ok ? 'dobrze' : 'zle'); s.innerHTML = `<p id="ocena"><strong>${ok ? 'Dobrze' : 'Tym razem źle'}</strong></p><button class="guzik szeroki" id="nast">Zakończ lekcję</button>`; $('#nast').onclick = () => { k++; rysujCzesc(); }; });
+      return; }
+    const nowa = P.lekcja(d); if (nowa) P.dodajXp(10); ostrzez();
+    const l = lekcje(d), j = Math.max(0, l.findIndex(x => !zrobiona(x)));
+    el.innerHTML = `<div class="ses-t meta-ekran"><div class="medal">${IKONY.ksiazka}</div><h1>Lekcja przerobiona</h1><p>${nowa ? 'Dostajesz 10 punktów. ' : ''}Teraz zrób zadania sam, bo dopiero wtedy to zostaje w głowie.</p></div>
+      <footer class="ses-d"><a class="guzik szeroki" href="#/lekcja/${d}/${j + 1}">Zrób zadania</a><a class="guzik jasny szeroki" href="#/fiszki/${d}">Fiszki z tego działu</a><a class="guzik jasny szeroki" id="wroc" href="${powrot}">Wróć na ścieżkę</a></footer>`;
+  }
+  rysujCzesc();
+}
+
+/* ---------- fiszki ---------- */
+function fiszki(karty, powrot) {
+  const kolejka = [...karty], byly = {}, el = $('#ses'); let zrobione = 0, umiane = 0;
+  function karta() {
+    if (!kolejka.length) { el.innerHTML = `<div class="ses-t meta-ekran"><div class="medal">${IKONY.karty}</div><h1>Fiszki zrobione</h1><section class="naglowek zwykly"><div class="duze"><b>${umiane}/${karty.length}</b><span>za pierwszym razem</span></div><div class="duze"><b>+${2 * karty.length}</b><span>punktów</span></div></section></div><footer class="ses-d"><a class="guzik szeroki" id="wroc" href="${powrot}">Wróć</a></footer>`; return; }
+    const k = kolejka[0]; $('#app').setAttribute('style', barwa(k.p.id));
+    el.innerHTML = `${naglowekSes(powrot, zrobione, karty.length, 'Postęp fiszek')}<div class="ses-t" id="tresc"><p class="etykieta">${k.id in byly ? 'Jeszcze raz · ' : ''}${esc(k.nazwa)}</p><div class="karta"><div class="tresc przod">${tekst(k.q)}</div><div class="tresc tyl" id="tyl" hidden aria-live="polite"></div></div></div><footer class="ses-d" id="dol"><button class="guzik szeroki" id="nast">Pokaż odpowiedź</button></footer>`;
+    $('#nast').onclick = () => { const t = $('#tyl'); t.innerHTML = tekst(k.a); t.hidden = false;
+      $('#dol').innerHTML = '<div class="rzad pary"><button class="guzik jasny" id="nieumiem">Nie umiem</button><button class="guzik" id="umiem">Umiem</button></div>';
+      $('#nieumiem').onclick = () => wynik(false); $('#umiem').onclick = () => wynik(true); };
+    function wynik(ok) { // liczy się pierwsza odpowiedź, poprawka tylko utrwala
+      if (!(k.id in byly)) { byly[k.id] = ok; P.fiszka(k.id, ok); P.dodajXp(2); if (ok) umiane++; ostrzez(); }
+      kolejka.shift(); if (ok) zrobione++; else kolejka.push(k); karta(); }
+  }
+  karta();
 }
 
 /* ---------- próbny egzamin ---------- */

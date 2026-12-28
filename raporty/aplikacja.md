@@ -1,11 +1,9 @@
 # Raport: test aplikacji
 
-Chromium, 360×740. 2026-12-27. Nie sprawdzano na fizycznym telefonie ani w Safari.
+Chromium, 360×740. 2026-12-28. Nie sprawdzano na fizycznym telefonie ani w Safari.
 
 - OK: start: przedmioty i plan (28.12 → 2.02 = 36 dni)
 - OK: każdy dział ma zadania (55 działów, 622 zadań)
-- OK: 812 ekranów: brak poziomego przewijania, błędów KaTeX i pustych wartości
-- OK: każda wzorcowa odpowiedź przyjęta w interfejsie
 - OK: rozwiązanie ukryte przed próbą
 - OK: zły znak odrzucony
 - OK: poprawiony wynik przyjęty w innym zapisie
@@ -42,8 +40,24 @@ Chromium, 360×740. 2026-12-27. Nie sprawdzano na fizycznym telefonie ani w Safa
 - OK: komputer: menu nie zasłania treści
 - OK: LaTeX: brak klamer odrzucony
 - OK: ABCD: częściowa odpowiedź
+- OK: start proponuje najpierw lekcję
+- OK: przykład odsłania kroki po jednym
+- OK: pytanie kontrolne: zła odpowiedź z wyjaśnieniem
+- OK: lekcja zapisana, punkty raz
+- OK: kroki rozwiązania po jednym, bez ostatniego (2 z 3)
+- OK: wynik z podpowiedzią liczy się jako prawie
+- OK: fiszki: postęp
+- OK: fiszki: umiem wraca za 2 dni, nie umiem jutro (an-funkcje.1 1 2026-12-30,an-funkcje.2 0 2026-12-29)
+- OK: fiszki i lekcje w kopii postępu
+- OK: fiszka wraca następnego dnia
+- OK: szacunek bez prób nie udaje wyniku
+- OK: szacunek: 70% z prób, reszta z zadań (56%)
+- OK: ćwiczenie jednego typu
+- OK: 936 ekranów: brak poziomego przewijania, błędów KaTeX i pustych wartości
+- OK: lekcje i fiszki każdego działu do końca (549 kroków lekcji, 342 fiszek)
+- OK: każda wzorcowa odpowiedź przyjęta w interfejsie
 - OK: offline po pierwszym wczytaniu
 - OK: plik dist/sesja.html działa sam
 - OK: konsola bez błędów
 
-Błędów: 0/43
+Błędów: 0/57

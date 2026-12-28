@@ -1,6 +1,6 @@
 # Raport: wyniki zadań
 
-Data: 2026-12-27. `tools/weryfikuj.py`, sympy 1.14.0.
+Data: 2026-12-28. `tools/weryfikuj.py`, sympy 1.14.0.
 
 | Zadanie | Sposób | Kroki sprawdzone | Stan |
 |---|---|---|---|
@@ -571,3 +571,5 @@ Data: 2026-12-27. `tools/weryfikuj.py`, sympy 1.14.0.
 Razem: 563, błędnych: 0. Policzone w sympy: 373. Pytania ABCD bez obliczeń: 185, ich klucz opiera się na źródle z opisu działu. Zapisy LaTeX: 5.
 
 Skrypt nie ocenia opisów, wskazówek ani kroków bez pola `spr`/`py`.
+
+Razem lekcji: 55, błędnych: 0. Rachunków z przykładów sprawdzonych w sympy: 70.

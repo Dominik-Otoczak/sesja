@@ -172,6 +172,23 @@ def jeden(q):
         if 'ok' in q['app'][1:]: bl.append('aplikacja przyjmuje złą odpowiedź')
         return q['id'], bl, 'sympy', ile, len(q['kroki'])
     except Exception as e: return q['id'], bl + [f'wyjątek {type(e).__name__}: {str(e)[:160]}'], info, 0, 0
+NODE_L = r"""global.window=global;const fs=require('fs'),v=require('vm'),k=process.argv[1];
+for(const f of ['przedmioty.js',...fs.readdirSync(k+'/data').filter(f=>f!='przedmioty.js').sort()]) v.runInThisContext(fs.readFileSync(k+'/data/'+f,'utf8'),{filename:f});
+const d=Object.keys(BAZA.dzialy);console.log(JSON.stringify([...new Set([...d,...Object.keys(BAZA.lekcje)])].map(i=>({id:i,jest:d.includes(i),...BAZA.lekcje[i]}))));"""
+def lekcja(q):
+    """Budowa lekcji i rachunki z przykładu. Każde wyrażenie w spr ma być zerem albo True."""
+    bl, n = [], 0
+    if not q['jest'] or not q.get('cz'): return q['id'], ['brak działu albo lekcji'], 0
+    if len(q['cz']) < 3 or len(q['f']) < 4 or len(q['prz']['kroki']) < 2: bl.append('za krótka lekcja')
+    if len(set(q['py'][1])) != len(q['py'][1]) or len(q['py']) != 3: bl.append('złe pytanie kontrolne')
+    if len({f[0] for f in q['f']}) != len(q['f']) or any(len(f) != 2 or not all(f) for f in q['f']): bl.append('złe fiszki')
+    for s in q['prz'].get('spr', []):
+        n += 1
+        try:
+            w = eval(s, dict(globals()))
+            if not (bool(w) if isinstance(w, (bool, sp.logic.boolalg.BooleanAtom)) else zero(w, None, (x, y))): bl.append(f'przykład: {s} daje {w}')
+        except Exception as e: bl.append(f'przykład: {s}: {type(e).__name__} {str(e)[:80]}')
+    return q['id'], bl, n
 if __name__ == '__main__':
     zad = json.loads(subprocess.run(['node', '-e', NODE, str(K)], capture_output=True, text=True, check=True).stdout)
     ids = [q['id'] for q in zad]; dz = {q['id']: q['dzial'] for q in zad}
@@ -185,5 +202,8 @@ if __name__ == '__main__':
     if pow_: zle += 1; out.append(f'\nPOWTÓRZONE ID: {pow_}')
     jak = collections.Counter(w[2] for w in wyn)
     out.append(f"\nRazem: {len(wyn)}, błędnych: {zle}. Policzone w sympy: {jak['sympy'] + jak['ABCD, policzone']}. Pytania ABCD bez obliczeń: {jak['źródło']}, ich klucz opiera się na źródle z opisu działu. Zapisy LaTeX: {jak['KaTeX']}.\n\nSkrypt nie ocenia opisów, wskazówek ani kroków bez pola `spr`/`py`.")
+    lek = [lekcja(q) for q in json.loads(subprocess.run(['node', '-e', NODE_L, str(K)], capture_output=True, text=True, check=True).stdout)]
+    zleL = sum(bool(b) for _, b, _ in lek); zle += zleL; out += [f'- BŁĄD lekcja {i}: ' + '; '.join(b) for i, b, _ in lek if b]
+    out.append(f"\nRazem lekcji: {len(lek)}, błędnych: {zleL}. Rachunków z przykładów sprawdzonych w sympy: {sum(n for *_, n in lek)}.")
     if len(sys.argv) == 1: (K / 'raporty/wyniki.md').write_text('\n'.join(out) + '\n')
     print('\n'.join(l for l in out if 'BŁĄD' in l or 'Razem' in l or 'POWT' in l)); sys.exit(bool(zle))

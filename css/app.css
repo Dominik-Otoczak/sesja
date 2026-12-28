@@ -95,3 +95,11 @@ pre{background:var(--pole);border-radius:14px;padding:14px;overflow-x:auto;font-
 #nav{top:16px;bottom:auto;left:calc(50% - 580px);transform:none;width:176px;flex-direction:column;gap:4px;border:0;padding:0}#nav a{flex:none;flex-direction:row;gap:12px;padding:10px 14px;font-size:.95rem}
 .opcja:hover,.lista a:hover,.przedmioty a:hover,.przypomnij:hover{background:var(--pole)}}
 @media print{#nav,#gora,.ekran{display:none!important}main{padding:0}#app{max-width:none}body{font-size:11px;color:#000;background:#fff}.fiszka{padding:4px 0;margin:0 0 4px;background:none;break-inside:avoid}.kroki li,.pulapki li{margin:0 0 3px;break-inside:avoid}.skrot h2{margin:12px 0 4px;break-after:avoid}.skrot h3{margin:6px 0 2px}}
+
+/* lekcja od zera, fiszki, kroki */
+.od-zera{display:flex;align-items:center;gap:12px;padding:10px 14px;margin:-4px 0 12px;border:2px solid var(--linia);border-radius:16px;color:var(--cichy);text-decoration:none;font-size:.86rem}.od-zera strong{display:block;color:var(--tusz);font-size:.98rem;font-weight:600}.od-zera svg{color:var(--akc)}.od-zera.ok svg{color:var(--ok)}
+.temat{font-size:1.36rem;margin:2px 0 12px;text-wrap:balance}.wyklad{font-size:1.06rem;line-height:1.62;max-width:62ch}
+.rzad.pary,.rzad.waski{flex-wrap:nowrap}.rzad.pary>*{flex:1 1 0}.rzad.waski>*{flex:1 1 auto;padding:10px 8px;font-size:.88rem;gap:5px;min-width:0;white-space:nowrap}.ses-d>.pary:last-child{margin-bottom:0}
+button.opcja{font:inherit;color:inherit;background:var(--tlo);text-align:left;width:100%}#krokiT{margin:14px 0 0}
+.karta{border:2px solid var(--linia);border-bottom-width:5px;border-radius:20px;min-height:min(46vh,340px);padding:22px 18px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.przod{font-size:1.24rem;font-weight:550;line-height:1.45}.tyl{font-size:1.12rem;margin-top:20px;padding-top:20px;border-top:2px dashed var(--linia);animation:pokaz .22s ease-out}.przod,.tyl{overflow-x:auto;overflow-y:hidden}

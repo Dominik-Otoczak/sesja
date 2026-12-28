@@ -24,6 +24,13 @@ Podgląd: `python3 -m http.server`, potem http://localhost:8000.
 
 Najprościej skopiować podobne zadanie z tego samego działu i je zmienić.
 
+## Lekcje i fiszki
+Są w `data/lekcje-mat.js` i `data/lekcje-inf.js`. Każdy dział ma:
+- `cz`: części wytłumaczenia, `[tytuł, tekst, kod]` (kod nie jest konieczny),
+- `prz`: przykład z krokami. `spr` to obliczenia w sympy, które mają dać zero albo prawdę. `kod` z polem `wy` to cały program i jego wynik, a `kodP` to fragment, którego testy nie uruchamiają,
+- `py`: pytanie kontrolne, `[pytanie, odpowiedzi, wyjaśnienie]`. Poprawna odpowiedź stoi pierwsza,
+- `f`: fiszki, `[pytanie, odpowiedź]`. **Nowe dopisuj na końcu listy i nie zmieniaj kolejności**, bo numer fiszki trzyma postęp.
+
 ## Testy
     pip install sympy antlr4-python3-runtime==4.11
     npm install --no-save playwright && npx playwright install chromium
