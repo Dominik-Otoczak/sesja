@@ -4,7 +4,7 @@ import json, subprocess, sys, tempfile, pathlib, datetime
 K = pathlib.Path(__file__).resolve().parent.parent
 NODE = r"""global.window=global;const fs=require('fs'),v=require('vm'),k=process.argv[1];
 for(const f of ['przedmioty.js',...fs.readdirSync(k+'/data').filter(f=>f!='przedmioty.js').sort()]) v.runInThisContext(fs.readFileSync(k+'/data/'+f,'utf8'),{filename:f});
-console.log(JSON.stringify(Object.values(BAZA.dzialy).flatMap(d=>d.zadania).filter(z=>z.kod||z.rozwKod).concat(Object.entries(BAZA.lekcje).filter(([,l])=>l.prz.kod).map(([d,l])=>({id:'lekcja '+d,kod:l.prz.kod,odp:l.prz.wy,jezyk:l.prz.jezyk})))));"""
+console.log(JSON.stringify(Object.values(BAZA.dzialy).flatMap(d=>d.zadania).filter(z=>(z.kod&&!z.spr)||z.rozwKod).concat(Object.entries(BAZA.lekcje).filter(([,l])=>l.prz.kod).map(([d,l])=>({id:'lekcja '+d,kod:l.prz.kod,odp:l.prz.wy,jezyk:l.prz.jezyk})))));"""
 zad = json.loads(subprocess.run(['node', '-e', NODE, str(K)], capture_output=True, text=True, check=True).stdout)
 out = [f'# Raport: kod C/C++\n\nData: {datetime.date.today()}. Flagi: `-Wall -Wextra -Werror -fsanitize=address,undefined`.\n', '| Zadanie | Kompilacja | Testy | Stan |', '|---|---|---|---|']; zle = 0
 from concurrent.futures import ThreadPoolExecutor

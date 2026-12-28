@@ -21,7 +21,7 @@ const psuj=z=>{ if(['zbior','wektor'].includes(z.typOdp)){const t=z.odp.split(';
   if(z.typOdp==='przedzialy') return [z.odp.replace(/-?\d+(?!.*\d)/,m=>String(+m+1)), '(97;98)'];
   if(z.typOdp==='calka') return ['('+z.odp+')+x','2*('+z.odp+')+x^2']; return ['('+z.odp+')+1','2*('+z.odp+')+1','('+z.odp+')*1,05+0,1']; };
 for(const d of Object.values(BAZA.dzialy)) for(const z of d.zadania) { const q={dzial:d.id,...z};
-  if(!z.opcje&&!z.kod&&!z.rozwKod&&z.typOdp!=='latex') q.app=[z.odp,...psuj(z)].map(o=>W.porownaj(o,z).stan); out.push(q); }
+  if(!z.opcje&&(!z.kod||z.spr)&&!z.rozwKod&&z.typOdp!=='latex') q.app=[z.odp,...psuj(z)].map(o=>W.porownaj(o,z).stan); out.push(q); }
 console.log(JSON.stringify(out));"""
 L0 = {'x': x, 'y': y, 'z': z, 't': t, 'n': n, 'p': p, 'e': E, 'i': I, 'ctg': cot, 'tg': tan, 'arctg': atan, 'arcsin': asin, 'arccos': acos, 'ln': log, 'inf': oo}
 PT = standard_transformations + (convert_xor, implicit_multiplication_application)
@@ -192,7 +192,7 @@ def lekcja(q):
 if __name__ == '__main__':
     zad = json.loads(subprocess.run(['node', '-e', NODE, str(K)], capture_output=True, text=True, check=True).stdout)
     ids = [q['id'] for q in zad]; dz = {q['id']: q['dzial'] for q in zad}
-    lic = [q for q in zad if not q.get('kod') and not q.get('rozwKod')]
+    lic = [q for q in zad if (not q.get('kod') or q.get('spr')) and not q.get('rozwKod')]
     if len(sys.argv) > 1: lic = [q for q in lic if q['dzial'].startswith(sys.argv[1])]
     with ProcessPoolExecutor() as ex: wyn = list(ex.map(jeden, lic, chunksize=4))
     zle = sum(bool(w[1]) for w in wyn)

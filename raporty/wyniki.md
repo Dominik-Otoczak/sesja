@@ -704,6 +704,9 @@ Data: 2026-12-28. `tools/weryfikuj.py`, sympy 1.14.0.
 | ti-pod-06 | źródło | - | OK |
 | ti-pod-07 | ABCD, policzone | - | OK |
 | ti-pod-08 | ABCD, policzone | - | OK |
+| ti-pod-20 | źródło | - | OK |
+| ti-pod-21 | źródło | - | OK |
+| ti-pod-40 | sympy | 0/1 | OK |
 | ti-lat-01 | KaTeX | - | OK |
 | ti-lat-02 | KaTeX | - | OK |
 | ti-lat-03 | KaTeX | - | OK |
@@ -721,6 +724,21 @@ Data: 2026-12-28. `tools/weryfikuj.py`, sympy 1.14.0.
 | ti-lat-15 | źródło | - | OK |
 | ti-lat-16 | źródło | - | OK |
 | ti-lat-17 | źródło | - | OK |
+| ti-lat-20 | źródło | - | OK |
+| ti-lat-21 | źródło | - | OK |
+| ti-lat-22 | źródło | - | OK |
+| ti-lat-23 | źródło | - | OK |
+| ti-lat-24 | źródło | - | OK |
+| ti-lat-25 | źródło | - | OK |
+| ti-lat-26 | źródło | - | OK |
+| ti-lat-27 | źródło | - | OK |
+| ti-lat-28 | źródło | - | OK |
+| ti-lat-29 | źródło | - | OK |
+| ti-lat-30 | źródło | - | OK |
+| ti-lat-31 | źródło | - | OK |
+| ti-lat-40 | sympy | 0/2 | OK |
+| ti-lat-41 | sympy | 0/3 | OK |
+| ti-lat-42 | sympy | 0/3 | OK |
 | ti-ark-01 | źródło | - | OK |
 | ti-ark-02 | źródło | - | OK |
 | ti-ark-03 | ABCD, policzone | - | OK |
@@ -735,6 +753,20 @@ Data: 2026-12-28. `tools/weryfikuj.py`, sympy 1.14.0.
 | ti-ark-14 | źródło | - | OK |
 | ti-ark-12 | ABCD, policzone | - | OK |
 | ti-ark-13 | źródło | - | OK |
+| ti-ark-20 | źródło | - | OK |
+| ti-ark-21 | źródło | - | OK |
+| ti-ark-22 | źródło | - | OK |
+| ti-ark-23 | źródło | - | OK |
+| ti-ark-24 | źródło | - | OK |
+| ti-ark-25 | źródło | - | OK |
+| ti-ark-26 | źródło | - | OK |
+| ti-ark-27 | źródło | - | OK |
+| ti-ark-28 | źródło | - | OK |
+| ti-ark-40 | sympy | 0/2 | OK |
+| ti-ark-41 | sympy | 0/2 | OK |
+| ti-ark-42 | sympy | 0/3 | OK |
+| ti-ark-43 | sympy | 0/2 | OK |
+| ti-ark-44 | sympy | 0/2 | OK |
 | ti-sql-01 | źródło | - | OK |
 | ti-sql-02 | źródło | - | OK |
 | ti-sql-03 | ABCD, policzone | - | OK |
@@ -751,6 +783,23 @@ Data: 2026-12-28. `tools/weryfikuj.py`, sympy 1.14.0.
 | ti-sql-14 | źródło | - | OK |
 | ti-sql-15 | źródło | - | OK |
 | ti-sql-16 | źródło | - | OK |
+| ti-sql-20 | źródło | - | OK |
+| ti-sql-21 | źródło | - | OK |
+| ti-sql-22 | źródło | - | OK |
+| ti-sql-23 | źródło | - | OK |
+| ti-sql-24 | źródło | - | OK |
+| ti-sql-25 | źródło | - | OK |
+| ti-sql-26 | źródło | - | OK |
+| ti-sql-27 | źródło | - | OK |
+| ti-sql-28 | źródło | - | OK |
+| ti-sql-29 | źródło | - | OK |
+| ti-sql-30 | źródło | - | OK |
+| ti-sql-31 | źródło | - | OK |
+| ti-sql-40 | sympy | 0/2 | OK |
+| ti-sql-41 | sympy | 0/3 | OK |
+| ti-sql-42 | sympy | 0/2 | OK |
+| ti-sql-43 | sympy | 0/2 | OK |
+| ti-sql-44 | sympy | 0/2 | OK |
 | ti-obl-01 | źródło | - | OK |
 | ti-obl-02 | ABCD, policzone | - | OK |
 | ti-obl-03 | źródło | - | OK |
@@ -760,6 +809,19 @@ Data: 2026-12-28. `tools/weryfikuj.py`, sympy 1.14.0.
 | ti-obl-08 | źródło | - | OK |
 | ti-obl-09 | ABCD, policzone | - | OK |
 | ti-obl-10 | ABCD, policzone | - | OK |
+| ti-obl-20 | źródło | - | OK |
+| ti-obl-21 | źródło | - | OK |
+| ti-obl-22 | ABCD, policzone | - | OK |
+| ti-obl-23 | źródło | - | OK |
+| ti-obl-24 | źródło | - | OK |
+| ti-obl-25 | źródło | - | OK |
+| ti-obl-26 | źródło | - | OK |
+| ti-obl-27 | źródło | - | OK |
+| ti-obl-40 | sympy | 0/4 | OK |
+| ti-obl-41 | sympy | 0/4 | OK |
+| ti-obl-42 | sympy | 0/2 | OK |
+| ti-obl-43 | sympy | 0/2 | OK |
+| ti-obl-44 | sympy | 0/2 | OK |
 | ti-sys-01 | źródło | - | OK |
 | ti-sys-02 | ABCD, policzone | - | OK |
 | ti-sys-03 | źródło | - | OK |
@@ -774,6 +836,18 @@ Data: 2026-12-28. `tools/weryfikuj.py`, sympy 1.14.0.
 | ti-sys-12 | źródło | - | OK |
 | ti-sys-13 | źródło | - | OK |
 | ti-sys-14 | źródło | - | OK |
+| ti-sys-20 | źródło | - | OK |
+| ti-sys-21 | źródło | - | OK |
+| ti-sys-22 | źródło | - | OK |
+| ti-sys-23 | źródło | - | OK |
+| ti-sys-24 | źródło | - | OK |
+| ti-sys-25 | źródło | - | OK |
+| ti-sys-26 | źródło | - | OK |
+| ti-sys-27 | źródło | - | OK |
+| ti-sys-40 | sympy | 0/3 | OK |
+| ti-sys-41 | sympy | 0/3 | OK |
+| ti-sys-42 | sympy | 0/2 | OK |
+| ti-sys-43 | sympy | 0/2 | OK |
 | ti-bez-01 | źródło | - | OK |
 | ti-bez-02 | źródło | - | OK |
 | ti-bez-03 | źródło | - | OK |
@@ -787,6 +861,19 @@ Data: 2026-12-28. `tools/weryfikuj.py`, sympy 1.14.0.
 | ti-bez-13 | źródło | - | OK |
 | ti-bez-14 | źródło | - | OK |
 | ti-bez-15 | źródło | - | OK |
+| ti-bez-20 | źródło | - | OK |
+| ti-bez-21 | źródło | - | OK |
+| ti-bez-22 | źródło | - | OK |
+| ti-bez-23 | źródło | - | OK |
+| ti-bez-24 | źródło | - | OK |
+| ti-bez-25 | źródło | - | OK |
+| ti-bez-26 | źródło | - | OK |
+| ti-bez-27 | źródło | - | OK |
+| ti-bez-28 | źródło | - | OK |
+| ti-bez-40 | sympy | 0/1 | OK |
+| ti-bez-41 | sympy | 0/2 | OK |
+| ti-bez-42 | sympy | 0/2 | OK |
+| ti-bez-43 | sympy | 0/2 | OK |
 | ti-skr-01 | źródło | - | OK |
 | ti-skr-02 | źródło | - | OK |
 | ti-skr-03 | ABCD, policzone | - | BŁĄD: klucz powinien być [] |
@@ -796,11 +883,27 @@ Data: 2026-12-28. `tools/weryfikuj.py`, sympy 1.14.0.
 | ti-skr-08 | źródło | - | OK |
 | ti-skr-09 | źródło | - | OK |
 | ti-skr-10 | źródło | - | OK |
+| ti-skr-20 | źródło | - | OK |
+| ti-skr-21 | źródło | - | OK |
+| ti-skr-22 | źródło | - | OK |
+| ti-skr-23 | źródło | - | OK |
+| ti-skr-24 | źródło | - | OK |
+| ti-skr-25 | źródło | - | OK |
+| ti-skr-26 | źródło | - | OK |
+| ti-skr-27 | źródło | - | OK |
+| ti-skr-28 | źródło | - | OK |
+| ti-skr-42 | sympy | 0/2 | OK |
+| ti-skr-43 | sympy | 0/3 | OK |
 | ti-py-07 | źródło | - | OK |
 | ti-py-08 | źródło | - | OK |
 | ti-py-09 | ABCD, policzone | - | OK |
 | ti-py-10 | ABCD, policzone | - | OK |
 | ti-py-11 | źródło | - | OK |
+| ti-py-20 | źródło | - | OK |
+| ti-py-21 | ABCD, policzone | - | OK |
+| ti-py-22 | źródło | - | OK |
+| ti-py-23 | źródło | - | OK |
+| ti-py-24 | źródło | - | OK |
 | ti-str-01 | źródło | - | OK |
 | ti-str-02 | ABCD, policzone | - | OK |
 | ti-str-07 | źródło | - | OK |
@@ -813,6 +916,23 @@ Data: 2026-12-28. `tools/weryfikuj.py`, sympy 1.14.0.
 | ti-str-14 | źródło | - | OK |
 | ti-str-15 | ABCD, policzone | - | OK |
 | ti-str-16 | ABCD, policzone | - | OK |
+| ti-str-20 | źródło | - | OK |
+| ti-str-21 | źródło | - | OK |
+| ti-str-22 | źródło | - | OK |
+| ti-str-23 | źródło | - | OK |
+| ti-str-24 | źródło | - | OK |
+| ti-str-25 | źródło | - | OK |
+| ti-str-26 | źródło | - | OK |
+| ti-str-27 | źródło | - | OK |
+| ti-str-28 | źródło | - | OK |
+| ti-str-29 | źródło | - | OK |
+| ti-str-40 | sympy | 0/4 | OK |
+| ti-str-41 | sympy | 0/3 | OK |
+| ti-str-42 | sympy | 0/3 | OK |
+| ti-str-43 | sympy | 0/2 | OK |
+| ti-str-44 | sympy | 0/2 | OK |
+| ti-str-45 | sympy | 0/2 | OK |
+| ti-str-46 | sympy | 0/2 | OK |
 | ti-pro-01 | źródło | - | OK |
 | ti-pro-02 | źródło | - | OK |
 | ti-pro-03 | źródło | - | OK |
@@ -824,6 +944,9 @@ Data: 2026-12-28. `tools/weryfikuj.py`, sympy 1.14.0.
 | ti-pro-09 | źródło | - | OK |
 | ti-pro-10 | ABCD, policzone | - | OK |
 | ti-pro-11 | źródło | - | OK |
+| ti-pro-40 | sympy | 0/3 | OK |
+| ti-pro-41 | sympy | 0/1 | OK |
+| ti-pro-42 | sympy | 0/2 | OK |
 | tel-kod-01 | ABCD, policzone | - | OK |
 | tel-kod-02 | źródło | - | OK |
 | tel-kod-03 | ABCD, policzone | - | OK |
@@ -856,6 +979,10 @@ Data: 2026-12-28. `tools/weryfikuj.py`, sympy 1.14.0.
 | ti-neu-06 | źródło | - | OK |
 | ti-neu-07 | źródło | - | OK |
 | ti-neu-08 | ABCD, policzone | - | OK |
+| ti-neu-20 | źródło | - | OK |
+| ti-neu-40 | sympy | 0/2 | OK |
+| ti-neu-41 | sympy | 0/3 | OK |
+| ti-neu-42 | sympy | 0/2 | OK |
 | tel-tor-01 | źródło | - | OK |
 | tel-tor-02 | ABCD, policzone | - | OK |
 | tel-tor-03 | źródło | - | OK |
@@ -876,9 +1003,93 @@ Data: 2026-12-28. `tools/weryfikuj.py`, sympy 1.14.0.
 | tel-tor-35 | sympy | 0/2 | OK |
 | tel-tor-36 | sympy | 0/3 | OK |
 | tel-tor-37 | sympy | 0/2 | OK |
+| ti-kod-20 | źródło | - | OK |
+| ti-kod-21 | ABCD, policzone | - | OK |
+| ti-kod-22 | źródło | - | OK |
+| ti-kod-23 | ABCD, policzone | - | OK |
+| ti-kod-24 | źródło | - | OK |
+| ti-kod-25 | źródło | - | OK |
+| ti-kod-26 | źródło | - | OK |
+| ti-kod-27 | źródło | - | OK |
+| ti-kod-28 | źródło | - | OK |
+| ti-kod-29 | ABCD, policzone | - | OK |
+| ti-kod-30 | źródło | - | OK |
+| ti-kod-40 | sympy | 0/3 | OK |
+| ti-kod-41 | sympy | 0/2 | OK |
+| ti-kod-42 | sympy | 0/3 | OK |
+| ti-kod-43 | sympy | 0/2 | OK |
+| ti-kod-44 | sympy | 0/2 | OK |
+| ti-kod-45 | sympy | 0/4 | OK |
+| ti-kod-46 | sympy | 0/2 | OK |
+| ti-kod-47 | sympy | 0/2 | OK |
+| ti-kod-48 | sympy | 0/2 | OK |
+| ti-spr-20 | źródło | - | OK |
+| ti-spr-21 | źródło | - | OK |
+| ti-spr-22 | źródło | - | OK |
+| ti-spr-23 | źródło | - | OK |
+| ti-spr-24 | źródło | - | OK |
+| ti-spr-25 | źródło | - | OK |
+| ti-spr-26 | źródło | - | OK |
+| ti-spr-27 | źródło | - | OK |
+| ti-spr-28 | źródło | - | OK |
+| ti-spr-29 | źródło | - | OK |
+| ti-spr-30 | źródło | - | OK |
+| ti-spr-31 | źródło | - | OK |
+| ti-spr-32 | źródło | - | OK |
+| ti-spr-40 | sympy | 0/3 | OK |
+| ti-spr-41 | sympy | 0/3 | OK |
+| ti-spr-42 | sympy | 0/2 | OK |
+| ti-spr-43 | sympy | 0/2 | OK |
+| ti-sie-20 | źródło | - | OK |
+| ti-sie-21 | źródło | - | OK |
+| ti-sie-22 | źródło | - | OK |
+| ti-sie-23 | źródło | - | OK |
+| ti-sie-24 | źródło | - | OK |
+| ti-sie-25 | źródło | - | OK |
+| ti-sie-26 | źródło | - | OK |
+| ti-sie-27 | źródło | - | OK |
+| ti-sie-28 | źródło | - | OK |
+| ti-sie-29 | źródło | - | OK |
+| ti-sie-30 | źródło | - | OK |
+| ti-sie-31 | źródło | - | OK |
+| ti-sie-32 | źródło | - | OK |
+| ti-sie-33 | źródło | - | OK |
+| ti-sie-34 | źródło | - | OK |
+| ti-sie-35 | źródło | - | OK |
+| ti-sie-36 | źródło | - | OK |
+| ti-sie-37 | źródło | - | OK |
+| ti-sie-38 | źródło | - | OK |
+| ti-sie-40 | sympy | 0/1 | OK |
+| ti-sie-41 | sympy | 0/2 | OK |
+| ti-sie-42 | sympy | 0/2 | OK |
+| ti-sie-43 | sympy | 0/2 | OK |
+| ti-sie-44 | sympy | 0/2 | OK |
+| ti-opt-20 | źródło | - | OK |
+| ti-opt-21 | źródło | - | OK |
+| ti-opt-22 | źródło | - | OK |
+| ti-opt-23 | źródło | - | OK |
+| ti-opt-24 | źródło | - | OK |
+| ti-opt-25 | źródło | - | OK |
+| ti-opt-26 | źródło | - | OK |
+| ti-opt-40 | sympy | 0/3 | OK |
+| ti-opt-41 | sympy | 0/4 | OK |
+| ti-opt-42 | sympy | 0/3 | OK |
+| ti-opt-43 | sympy | 0/3 | OK |
+| ti-opt-44 | sympy | 0/3 | OK |
+| ti-win-20 | źródło | - | OK |
+| ti-win-21 | źródło | - | OK |
+| ti-win-22 | źródło | - | OK |
+| ti-win-23 | źródło | - | OK |
+| ti-win-24 | źródło | - | OK |
+| ti-win-25 | źródło | - | OK |
+| ti-win-26 | źródło | - | OK |
+| ti-win-27 | źródło | - | OK |
+| ti-win-28 | źródło | - | OK |
+| ti-win-29 | źródło | - | OK |
+| ti-win-40 | sympy | 0/1 | OK |
 
-Razem: 872, błędnych: 1. Policzone w sympy: 527. Pytania ABCD bez obliczeń: 340, ich klucz opiera się na źródle z opisu działu. Zapisy LaTeX: 5.
+Razem: 1083, błędnych: 1. Policzone w sympy: 598. Pytania ABCD bez obliczeń: 480, ich klucz opiera się na źródle z opisu działu. Zapisy LaTeX: 5.
 
 Skrypt nie ocenia opisów, wskazówek ani kroków bez pola `spr`/`py`.
 
-Razem lekcji: 63, błędnych: 0. Rachunków z przykładów sprawdzonych w sympy: 90.
+Razem lekcji: 68, błędnych: 0. Rachunków z przykładów sprawdzonych w sympy: 100.

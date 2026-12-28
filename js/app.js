@@ -105,10 +105,10 @@ const stopien = u => u >= 0.9 ? '5,0' : u >= 0.8 ? '4,5' : u >= 0.7 ? '4,0' : u 
 const REPO = 'https://github.com/frani0k/sesja';
 const zglos = z => `<p class="zglos"><a href="${REPO}/issues/new?title=${encodeURIComponent('Błąd w zadaniu ' + z.id)}&body=${encodeURIComponent('Zadanie: ' + z.id + ' (' + INDEKS[z.id].nazwa + ')\n\nCo jest źle:\n\nJaki wynik jest poprawny:\n')}" target="_blank" rel="noopener">Zgłoś błąd w tym zadaniu</a></p>`;
 
-// Klocki notatki: tekst, l: lista, k: kroki, tab: tabela (pierwszy wiersz to nagłówek), p: przykład, u: uwaga, svg: rysunek
+// Klocki notatki: tekst, l: lista, k: kroki, tab: tabela (pierwszy wiersz to nagłówek), p: przykład, u: uwaga, kod: program, svg: rysunek
 const blokNotatki = b => typeof b === 'string' ? `<div class="tresc akapit">${tekst(b)}</div>` : b.l ? `<ul class="pulapki">${b.l.map(x => `<li><div>${tekst(x)}</div></li>`).join('')}</ul>`
   : b.k ? `<ol class="kroki">${b.k.map(x => `<li><div>${tekst(x)}</div></li>`).join('')}</ol>` : b.tab ? `<div class="tabela" tabindex="0"><table><thead><tr>${b.tab[0].map(x => `<th>${tekst(x)}</th>`).join('')}</tr></thead><tbody>${b.tab.slice(1).map(w => `<tr>${w.map(x => `<td>${tekst(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
-  : b.p ? `<div class="fiszka tresc"><strong>Przykład.</strong> ${tekst(b.p)}</div>` : b.u ? `<div class="uwaga tresc">${tekst(b.u)}</div>` : `<div class="rys">${b.svg}</div>`;
+  : b.kod ? kod(b.kod) : b.p ? `<div class="fiszka tresc"><strong>Przykład.</strong> ${tekst(b.p)}</div>` : b.u ? `<div class="uwaga tresc">${tekst(b.u)}</div>` : `<div class="rys">${b.svg}</div>`;
 
 /* ---------- ekrany ---------- */
 let fraza = ''; // zostaje po powrocie z zadania do wyszukiwarki
