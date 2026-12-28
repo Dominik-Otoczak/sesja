@@ -3,7 +3,7 @@
 Chromium, 360×740. 2026-12-28. Nie sprawdzano na fizycznym telefonie ani w Safari.
 
 - OK: start: przedmioty i plan (28.12 → 2.02 = 36 dni)
-- OK: każdy dział ma zadania (62 działów, 768 zadań)
+- OK: każdy dział ma zadania (63 działów, 931 zadań)
 - OK: rozwiązanie ukryte przed próbą
 - OK: zły znak odrzucony
 - OK: poprawiony wynik przyjęty w innym zapisie
@@ -40,7 +40,9 @@ Chromium, 360×740. 2026-12-28. Nie sprawdzano na fizycznym telefonie ani w Safa
 - OK: komputer: menu nie zasłania treści
 - OK: LaTeX: brak klamer odrzucony
 - OK: ABCD: częściowa odpowiedź
-- OK: zbiór: każde zadanie rachunkowe raz, z krokami i wyjaśnieniem (102 zadań )
+- OK: zbiór mier: każde zadanie rachunkowe raz, z krokami i wyjaśnieniem (102 zadań )
+- OK: zbiór tel: każde zadanie rachunkowe raz, z krokami i wyjaśnieniem (71 zadań )
+- OK: telekomunikacja: wejście do notatek i zadań
 - OK: miernictwo: wejście do notatek i zadań
 - OK: zbiór: rozwiązanie ukryte do kliknięcia
 - OK: zbiór: pełne rozwiązanie z wyjaśnieniem
@@ -60,11 +62,11 @@ Chromium, 360×740. 2026-12-28. Nie sprawdzano na fizycznym telefonie ani w Safa
 - OK: szacunek bez prób nie udaje wyniku
 - OK: szacunek: 70% z prób, reszta z zadań (56%)
 - OK: ćwiczenie jednego typu
-- OK: 1147 ekranów: brak poziomego przewijania, błędów KaTeX i pustych wartości
-- OK: lekcje i fiszki każdego działu do końca (628 kroków lekcji, 503 fiszek)
+- OK: 1354 ekranów: brak poziomego przewijania, błędów KaTeX i pustych wartości
+- OK: lekcje i fiszki każdego działu do końca (639 kroków lekcji, 634 fiszek)
 - OK: każda wzorcowa odpowiedź przyjęta w interfejsie
 - OK: offline po pierwszym wczytaniu
 - OK: plik dist/sesja.html działa sam
 - OK: konsola bez błędów
 
-Błędów: 0/64
+Błędów: 0/66

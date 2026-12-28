@@ -492,6 +492,22 @@ Data: 2026-12-28. `tools/weryfikuj.py`, sympy 1.14.0.
 | tel-pod-08 | źródło | - | OK |
 | tel-pod-09 | ABCD, policzone | - | OK |
 | tel-pod-10 | źródło | - | OK |
+| tel-pod-11 | źródło | - | OK |
+| tel-pod-12 | źródło | - | OK |
+| tel-pod-13 | źródło | - | OK |
+| tel-pod-14 | źródło | - | OK |
+| tel-pod-15 | źródło | - | OK |
+| tel-pod-16 | źródło | - | OK |
+| tel-pod-17 | źródło | - | OK |
+| tel-pod-18 | źródło | - | OK |
+| tel-pod-19 | źródło | - | OK |
+| tel-pod-30 | sympy | 0/2 | OK |
+| tel-pod-31 | sympy | 0/2 | OK |
+| tel-pod-32 | sympy | 0/2 | OK |
+| tel-pod-33 | sympy | 0/3 | OK |
+| tel-pod-34 | sympy | 0/3 | OK |
+| tel-pod-35 | sympy | 0/2 | OK |
+| tel-pod-36 | sympy | 0/2 | OK |
 | tel-syg-01 | ABCD, policzone | - | OK |
 | tel-syg-02 | ABCD, policzone | - | OK |
 | tel-syg-03 | źródło | - | OK |
@@ -503,6 +519,21 @@ Data: 2026-12-28. `tools/weryfikuj.py`, sympy 1.14.0.
 | tel-syg-09 | ABCD, policzone | - | OK |
 | tel-syg-10 | ABCD, policzone | - | OK |
 | tel-syg-11 | ABCD, policzone | - | OK |
+| tel-syg-12 | źródło | - | OK |
+| tel-syg-13 | źródło | - | OK |
+| tel-syg-14 | źródło | - | OK |
+| tel-syg-15 | źródło | - | OK |
+| tel-syg-16 | źródło | - | OK |
+| tel-syg-17 | źródło | - | OK |
+| tel-syg-18 | źródło | - | OK |
+| tel-syg-30 | sympy | 0/2 | OK |
+| tel-syg-31 | sympy | 0/3 | OK |
+| tel-syg-32 | sympy | 0/3 | OK |
+| tel-syg-33 | sympy | 0/2 | OK |
+| tel-syg-34 | sympy | 0/2 | OK |
+| tel-syg-35 | sympy | 0/2 | OK |
+| tel-syg-36 | sympy | 0/3 | OK |
+| tel-syg-37 | sympy | 0/3 | OK |
 | tel-mod-01 | źródło | - | OK |
 | tel-mod-02 | ABCD, policzone | - | OK |
 | tel-mod-03 | źródło | - | OK |
@@ -515,6 +546,22 @@ Data: 2026-12-28. `tools/weryfikuj.py`, sympy 1.14.0.
 | tel-mod-10 | źródło | - | OK |
 | tel-mod-11 | źródło | - | OK |
 | tel-mod-12 | źródło | - | OK |
+| tel-mod-13 | źródło | - | OK |
+| tel-mod-14 | źródło | - | OK |
+| tel-mod-15 | źródło | - | OK |
+| tel-mod-16 | źródło | - | OK |
+| tel-mod-17 | źródło | - | OK |
+| tel-mod-18 | źródło | - | OK |
+| tel-mod-19 | źródło | - | OK |
+| tel-mod-20 | źródło | - | OK |
+| tel-mod-21 | ABCD, policzone | - | OK |
+| tel-mod-30 | sympy | 0/2 | OK |
+| tel-mod-31 | sympy | 0/2 | OK |
+| tel-mod-32 | sympy | 0/3 | OK |
+| tel-mod-33 | sympy | 0/2 | OK |
+| tel-mod-34 | sympy | 0/2 | OK |
+| tel-mod-35 | sympy | 0/2 | OK |
+| tel-mod-36 | sympy | 0/3 | OK |
 | tel-med-01 | źródło | - | OK |
 | tel-med-02 | źródło | - | OK |
 | tel-med-03 | źródło | - | OK |
@@ -526,6 +573,30 @@ Data: 2026-12-28. `tools/weryfikuj.py`, sympy 1.14.0.
 | tel-med-09 | ABCD, policzone | - | OK |
 | tel-med-10 | ABCD, policzone | - | OK |
 | tel-med-11 | źródło | - | OK |
+| tel-med-12 | źródło | - | OK |
+| tel-med-13 | źródło | - | OK |
+| tel-med-14 | źródło | - | OK |
+| tel-med-15 | źródło | - | OK |
+| tel-med-16 | źródło | - | OK |
+| tel-med-17 | źródło | - | OK |
+| tel-med-18 | źródło | - | OK |
+| tel-med-19 | źródło | - | OK |
+| tel-med-20 | źródło | - | OK |
+| tel-med-21 | źródło | - | OK |
+| tel-med-22 | źródło | - | OK |
+| tel-med-23 | źródło | - | OK |
+| tel-med-24 | źródło | - | OK |
+| tel-med-30 | sympy | 0/2 | OK |
+| tel-med-31 | sympy | 0/2 | OK |
+| tel-med-32 | sympy | 0/2 | OK |
+| tel-med-33 | sympy | 0/3 | OK |
+| tel-med-34 | sympy | 0/3 | OK |
+| tel-med-35 | sympy | 0/2 | OK |
+| tel-med-36 | sympy | 0/4 | OK |
+| tel-med-37 | sympy | 0/3 | OK |
+| tel-med-38 | sympy | 0/3 | OK |
+| tel-med-39 | sympy | 0/2 | OK |
+| tel-med-40 | sympy | 0/2 | OK |
 | tel-sie-01 | źródło | - | OK |
 | tel-sie-02 | źródło | - | OK |
 | tel-sie-03 | źródło | - | OK |
@@ -537,6 +608,20 @@ Data: 2026-12-28. `tools/weryfikuj.py`, sympy 1.14.0.
 | tel-sie-09 | źródło | - | OK |
 | tel-sie-10 | źródło | - | OK |
 | tel-sie-11 | źródło | - | OK |
+| tel-sie-12 | źródło | - | OK |
+| tel-sie-13 | źródło | - | OK |
+| tel-sie-14 | źródło | - | OK |
+| tel-sie-15 | źródło | - | OK |
+| tel-sie-16 | źródło | - | OK |
+| tel-sie-17 | źródło | - | OK |
+| tel-sie-18 | ABCD, policzone | - | OK |
+| tel-sie-19 | źródło | - | OK |
+| tel-sie-30 | sympy | 0/2 | OK |
+| tel-sie-31 | sympy | 0/3 | OK |
+| tel-sie-32 | sympy | 0/2 | OK |
+| tel-sie-33 | sympy | 0/2 | OK |
+| tel-sie-34 | sympy | 0/3 | OK |
+| tel-sie-35 | sympy | 0/3 | OK |
 | tel-dos-01 | źródło | - | OK |
 | tel-dos-02 | źródło | - | OK |
 | tel-dos-03 | źródło | - | OK |
@@ -547,6 +632,22 @@ Data: 2026-12-28. `tools/weryfikuj.py`, sympy 1.14.0.
 | tel-dos-08 | źródło | - | OK |
 | tel-dos-09 | ABCD, policzone | - | OK |
 | tel-dos-10 | źródło | - | OK |
+| tel-dos-11 | źródło | - | OK |
+| tel-dos-12 | źródło | - | OK |
+| tel-dos-13 | źródło | - | OK |
+| tel-dos-14 | źródło | - | OK |
+| tel-dos-15 | źródło | - | OK |
+| tel-dos-16 | źródło | - | OK |
+| tel-dos-17 | źródło | - | OK |
+| tel-dos-18 | źródło | - | OK |
+| tel-dos-19 | źródło | - | OK |
+| tel-dos-20 | źródło | - | OK |
+| tel-dos-30 | sympy | 0/2 | OK |
+| tel-dos-31 | sympy | 0/3 | OK |
+| tel-dos-32 | sympy | 0/3 | OK |
+| tel-dos-33 | sympy | 0/2 | OK |
+| tel-dos-34 | sympy | 0/2 | OK |
+| tel-dos-35 | sympy | 0/2 | OK |
 | tel-kom-01 | źródło | - | OK |
 | tel-kom-02 | źródło | - | OK |
 | tel-kom-03 | źródło | - | OK |
@@ -558,6 +659,18 @@ Data: 2026-12-28. `tools/weryfikuj.py`, sympy 1.14.0.
 | tel-kom-09 | ABCD, policzone | - | OK |
 | tel-kom-10 | źródło | - | OK |
 | tel-kom-11 | źródło | - | OK |
+| tel-kom-12 | źródło | - | OK |
+| tel-kom-13 | źródło | - | OK |
+| tel-kom-14 | źródło | - | OK |
+| tel-kom-15 | źródło | - | OK |
+| tel-kom-16 | źródło | - | OK |
+| tel-kom-17 | źródło | - | OK |
+| tel-kom-18 | źródło | - | OK |
+| tel-kom-19 | źródło | - | OK |
+| tel-kom-30 | sympy | 0/2 | OK |
+| tel-kom-31 | sympy | 0/2 | OK |
+| tel-kom-32 | sympy | 0/2 | OK |
+| tel-kom-33 | sympy | 0/3 | OK |
 | tel-rad-01 | źródło | - | OK |
 | tel-rad-02 | źródło | - | OK |
 | tel-rad-03 | źródło | - | OK |
@@ -568,6 +681,22 @@ Data: 2026-12-28. `tools/weryfikuj.py`, sympy 1.14.0.
 | tel-rad-08 | źródło | - | OK |
 | tel-rad-09 | ABCD, policzone | - | OK |
 | tel-rad-10 | źródło | - | OK |
+| tel-rad-11 | źródło | - | OK |
+| tel-rad-12 | źródło | - | OK |
+| tel-rad-13 | źródło | - | OK |
+| tel-rad-14 | źródło | - | OK |
+| tel-rad-15 | źródło | - | OK |
+| tel-rad-16 | źródło | - | OK |
+| tel-rad-17 | źródło | - | OK |
+| tel-rad-18 | źródło | - | OK |
+| tel-rad-19 | źródło | - | OK |
+| tel-rad-20 | źródło | - | OK |
+| tel-rad-30 | sympy | 0/2 | OK |
+| tel-rad-31 | sympy | 0/2 | OK |
+| tel-rad-32 | sympy | 0/1 | OK |
+| tel-rad-33 | sympy | 0/3 | OK |
+| tel-rad-34 | sympy | 0/1 | OK |
+| tel-rad-35 | sympy | 0/3 | OK |
 | ti-pod-01 | źródło | - | OK |
 | ti-pod-03 | źródło | - | OK |
 | ti-pod-04 | ABCD, policzone | - | OK |
@@ -705,6 +834,20 @@ Data: 2026-12-28. `tools/weryfikuj.py`, sympy 1.14.0.
 | tel-kod-08 | ABCD, policzone | - | OK |
 | tel-kod-09 | źródło | - | OK |
 | tel-kod-10 | ABCD, policzone | - | OK |
+| tel-kod-11 | źródło | - | OK |
+| tel-kod-12 | źródło | - | OK |
+| tel-kod-13 | źródło | - | OK |
+| tel-kod-14 | źródło | - | OK |
+| tel-kod-15 | źródło | - | OK |
+| tel-kod-16 | źródło | - | OK |
+| tel-kod-30 | sympy | 0/2 | OK |
+| tel-kod-31 | sympy | 0/2 | OK |
+| tel-kod-32 | sympy | 0/3 | OK |
+| tel-kod-33 | sympy | 0/2 | OK |
+| tel-kod-34 | sympy | 0/5 | OK |
+| tel-kod-35 | sympy | 0/3 | OK |
+| tel-kod-36 | sympy | 0/2 | OK |
+| tel-kod-37 | sympy | 0/3 | OK |
 | ti-neu-01 | źródło | - | OK |
 | ti-neu-02 | ABCD, policzone | - | OK |
 | ti-neu-03 | ABCD, policzone | - | OK |
@@ -713,9 +856,29 @@ Data: 2026-12-28. `tools/weryfikuj.py`, sympy 1.14.0.
 | ti-neu-06 | źródło | - | OK |
 | ti-neu-07 | źródło | - | OK |
 | ti-neu-08 | ABCD, policzone | - | OK |
+| tel-tor-01 | źródło | - | OK |
+| tel-tor-02 | ABCD, policzone | - | OK |
+| tel-tor-03 | źródło | - | OK |
+| tel-tor-04 | źródło | - | OK |
+| tel-tor-05 | źródło | - | OK |
+| tel-tor-06 | źródło | - | OK |
+| tel-tor-07 | źródło | - | OK |
+| tel-tor-08 | źródło | - | OK |
+| tel-tor-09 | źródło | - | OK |
+| tel-tor-10 | źródło | - | OK |
+| tel-tor-11 | ABCD, policzone | - | OK |
+| tel-tor-12 | źródło | - | OK |
+| tel-tor-30 | sympy | 0/2 | OK |
+| tel-tor-31 | sympy | 0/2 | OK |
+| tel-tor-32 | sympy | 0/3 | OK |
+| tel-tor-33 | sympy | 0/2 | OK |
+| tel-tor-34 | sympy | 0/3 | OK |
+| tel-tor-35 | sympy | 0/2 | OK |
+| tel-tor-36 | sympy | 0/3 | OK |
+| tel-tor-37 | sympy | 0/2 | OK |
 
-Razem: 709, błędnych: 1. Policzone w sympy: 452. Pytania ABCD bez obliczeń: 252, ich klucz opiera się na źródle z opisu działu. Zapisy LaTeX: 5.
+Razem: 872, błędnych: 1. Policzone w sympy: 527. Pytania ABCD bez obliczeń: 340, ich klucz opiera się na źródle z opisu działu. Zapisy LaTeX: 5.
 
 Skrypt nie ocenia opisów, wskazówek ani kroków bez pola `spr`/`py`.
 
-Razem lekcji: 62, błędnych: 0. Rachunków z przykładów sprawdzonych w sympy: 88.
+Razem lekcji: 63, błędnych: 0. Rachunków z przykładów sprawdzonych w sympy: 90.

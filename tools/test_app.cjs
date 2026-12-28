@@ -1,6 +1,9 @@
 // Test w Chromium, 360 px. Uruchom: node tools/test_app.cjs [katalog-zrzutów]
 const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path');
 const K = path.join(__dirname, '..'), Z = process.argv[2]; const T = { html: 'text/html', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', woff2: 'font/woff2', webmanifest: 'application/manifest+json' };
+// Przegląd ekranów robią osobne procesy (CZESC=nr), bo jeden proces Node nie nadąża sterować wieloma kartami.
+const PROC = Math.max(2, Math.min(6, Math.floor(require('os').cpus().length / 4))), KART = PROC * 3, CZESC = process.env.CZESC;
+const czesc = i => new Promise((ok, zle) => require('child_process').execFile(process.execPath, [__filename], { env: { ...process.env, CZESC: i }, maxBuffer: 1e8 }, (e, out) => { const m = /^WYNIK (.*)$/m.exec(out); m ? ok(JSON.parse(m[1])) : zle(e || new Error('brak wyniku części ' + i)); }));
 const wyn = []; const t = (n, ok, i = '') => { wyn.push([n, !!ok, i]); console.log(ok ? 'OK  ' : 'BŁĄD', n, i); };
 (async () => {
   const srv = http.createServer((q, o) => { const p = path.join(K, q.url === '/' ? 'index.html' : decodeURIComponent(q.url.split('?')[0])); if (!p.startsWith(K) || !fs.existsSync(p)) { o.writeHead(404); return o.end(); } o.writeHead(200, { 'content-type': T[p.split('.').pop()] || 'text/plain' }); o.end(fs.readFileSync(p)); }).listen(0);
@@ -17,9 +20,9 @@ const wyn = []; const t = (n, ok, i = '') => { wyn.push([n, !!ok, i]); console.l
   t('każdy dział ma zadania', await s.evaluate(() => BAZA.przedmioty.every(p => p.dzialy.every(d => BAZA.dzialy[d[0]] && BAZA.dzialy[d[0]].zadania.length))), `${dz.length} działów, ${ids.length} zadań`);
   const sekcje = await s.evaluate(() => ['notatki', 'zadania'].flatMap(k => { const B = (k === 'notatki' ? BAZA.notatki : BAZA.zbior) || {}; return Object.keys(B).flatMap(p => [`#/${k}/${p}`, ...B[p].map((_, i) => `#/${k}/${p}/${i + 1}`)]); }));
   const ekrany = ['', '#/szukaj', '#/mix', '#/slabe', ...PR.map(p => '#/teoria/' + p), '#/powtorki', '#/proby', '#/profil', ...PR.map(p => '#/przedmiot/' + p), ...PR.map(p => '#/proba/' + p), ...sekcje, ...dz.map(d => '#/dzial/' + d), ...dz.map(d => '#/lekcja/' + d + '/1'), ...dz.map(d => '#/sprawdzian/' + d), ...['', ...PR.map(p => '/' + p)].flatMap(x => ['#/fiszki' + x, '#/gotowosc' + x]), ...dz.flatMap(d => ['#/nauka/' + d, '#/fiszki/' + d]), ...ids.map(i => '#/zadanie/' + i)], szer = [], zleOdp = []; let czesci = 0, karty = 0;
-  // Ekrany dzielone na 6 kart; każda wzorcowa odpowiedź wpisywana przez interfejs
-  const przeglad = Promise.all([0, 1, 2, 3, 4, 5].map(async w => { const q = await nowa(); await q.goto(U);
-    for (let k = w; k < ekrany.length; k += 6) { const h = ekrany[k]; await q.evaluate(h => { location.hash = h || '#/'; }, h); await q.waitForFunction(h => location.hash === (h || '#/'), h); await q.waitForTimeout(20);
+  // Ekrany dzielone na karty, po 3 na proces; każda wzorcowa odpowiedź wpisywana przez interfejs
+  const przeglad = CZESC === undefined ? Promise.all([...Array(PROC).keys()].map(czesc)) : Promise.all([0, 1, 2].map(j => +CZESC + j * PROC).map(async w => { const q = await nowa({ reducedMotion: 'reduce' }); await q.goto(U);
+    for (let k = w; k < ekrany.length; k += KART) { const h = ekrany[k]; await q.evaluate(h => { location.hash = h || '#/'; }, h); await q.waitForFunction(h => location.hash === (h || '#/'), h); await q.waitForTimeout(20);
       if (h.includes('zadanie')) { const z = wzorce[h.split('/')[2]]; if (z.wsk) await q.click('#wsk');
         if (z.kod) { await q.click('#kartka'); await q.evaluate(() => document.querySelectorAll('details').forEach(d => d.open = true)); }
         else { if (z.dobre) for (const o of z.dobre) await q.check(`#wpis input[value="${o}"]`); else await q.fill('#wpis', z.odp); await q.click('#sprawdz');
@@ -31,6 +34,7 @@ const wyn = []; const t = (n, ok, i = '') => { wyn.push([n, !!ok, i]); console.l
       if (h.startsWith('#/nauka/')) { for (let i = 0; i < 25 && !await q.locator('#wroc').count(); i++) { if (await q.locator('.odp').count() && !await q.locator('#nast').count()) await q.click('.odp[data-j="0"]'); else await q.click(await q.locator('#odslonKrok').count() ? '#odslonKrok' : '#nast'); await miara(); czesci++; } if (!await q.locator('#wroc').count()) szer.push(h + ': brak końca'); }
       if (h.startsWith('#/fiszki/') && dz.includes(h.split('/')[2])) { while (await q.locator('#nast').count()) { await q.click('#nast'); await miara(); await q.click('#umiem'); karty++; } if (!await q.locator('#wroc').count()) szer.push(h + ': brak końca'); } }
     await q.context().close(); }));
+  if (CZESC !== undefined) { await przeglad; console.log('WYNIK ' + JSON.stringify({ szer, zleOdp, bledy, karty, czesci })); await b.close(); process.exit(0); }
   await idz('#/przedmiot/an'); await zrzut(s, '2-sciezka'); await idz('#/dzial/an-pochodne'); await zrzut(s, '3-teoria');
   // Lekcja: błąd, poprawa, powrót błędnego zadania, ekran końcowy
   await idz('#/lekcja/an-pochodne/1'); t('rozwiązanie ukryte przed próbą', !(await s.textContent('#reszta')) && !await s.locator('#pokaz').count());
@@ -72,8 +76,9 @@ const wyn = []; const t = (n, ok, i = '') => { wyn.push([n, !!ok, i]); console.l
   await idz('#/zadanie/ti-bez-01'); await s.reload(); await s.locator('.opcja', { hasText: 'szybsze' }).click(); await s.click('#sprawdz'); t('ABCD: częściowa odpowiedź', (await s.textContent('#ocena')).includes('Częściowo')); await zrzut(s, '10-abcd');
   await idz('#/zadanie/mier-dc-02'); await s.reload(); await zrzut(s, '11-schemat'); await idz('#/przedmiot/ti'); await zrzut(s, '12-ti');
   // Zbiór zadań i notatki z miernictwa
-  const zb = await s.evaluate(() => { const m = BAZA.przedmioty.find(p => p.id === 'mier').dzialy.flatMap(([d]) => BAZA.dzialy[d].zadania).filter(z => !z.opcje), g = BAZA.zbior.mier.flatMap(x => x.z); return { brak: m.filter(z => g.filter(k => k === z.id).length !== 1).map(z => z.id), obce: g.filter(k => !m.some(z => z.id === k)), bez: m.filter(z => !(z.wyj || BAZA.wyj[z.id]) || !z.kroki.length).map(z => z.id), ile: g.length }; });
-  t('zbiór: każde zadanie rachunkowe raz, z krokami i wyjaśnieniem', !zb.brak.length && !zb.obce.length && !zb.bez.length, `${zb.ile} zadań ${[...zb.brak, ...zb.obce, ...zb.bez].join(' ')}`);
+  for (const [id, zb] of Object.entries(await s.evaluate(() => Object.fromEntries(Object.keys(BAZA.zbior).map(id => { const m = BAZA.przedmioty.find(p => p.id === id).dzialy.flatMap(([d]) => BAZA.dzialy[d].zadania).filter(z => !z.opcje), g = BAZA.zbior[id].flatMap(x => x.z); return [id, { brak: m.filter(z => g.filter(k => k === z.id).length !== 1).map(z => z.id), obce: g.filter(k => !m.some(z => z.id === k)), bez: m.filter(z => !(z.wyj || BAZA.wyj[z.id]) || !z.kroki.length).map(z => z.id), ile: g.length }]; })))))
+    t(`zbiór ${id}: każde zadanie rachunkowe raz, z krokami i wyjaśnieniem`, !zb.brak.length && !zb.obce.length && !zb.bez.length, `${zb.ile} zadań ${[...zb.brak, ...zb.obce, ...zb.bez].join(' ')}`);
+  await idz('#/przedmiot/tel'); t('telekomunikacja: wejście do notatek i zadań', await s.locator('a[href="#/notatki/tel"]').count() === 1 && await s.locator('a[href="#/zadania/tel"]').count() === 1);
   await idz('#/przedmiot/mier'); await s.reload(); t('miernictwo: wejście do notatek i zadań', await s.locator('a[href="#/notatki/mier"]').count() === 1 && await s.locator('a[href="#/zadania/mier"]').count() === 1); await zrzut(s, '40-mier');
   await idz('#/zadania/mier'); await zrzut(s, '41-zbior'); await idz('#/zadania/mier/6'); await s.reload(); const zad = s.locator('.zad').first(), pelne = zad.locator('.pelne');
   t('zbiór: rozwiązanie ukryte do kliknięcia', !await pelne.locator('.kroki').isVisible()); await zrzut(s, '42-grupa'); await pelne.locator('summary').first().click(); t('zbiór: pełne rozwiązanie z wyjaśnieniem', await pelne.locator('.kroki').isVisible() && (await pelne.textContent()).includes('Wyjaśnienie')); await zrzut(s, '43-rozwiazanie');
@@ -94,7 +99,7 @@ const wyn = []; const t = (n, ok, i = '') => { wyn.push([n, !!ok, i]); console.l
   await idn('#/gotowosc/an'); t('szacunek bez prób nie udaje wyniku', (await n.textContent('main')).includes('Zrób próbę') && (await n.textContent('main')).includes('nie zaczęte'));
   await n.evaluate(() => { for (let i = 0; i < 2; i++) POSTEP.stan.proby.push({ data: '2026-12-29', przedmiot: 'an', pkt: 8, max: 10 }); POSTEP.zapisz(); }); await n.reload(); const g = parseInt(await n.textContent('.naglowek .duze b')); t('szacunek: 70% z prób, reszta z zadań', g >= 56 && g <= 60, g + '%'); await zrzut(n, '30-gotowosc'); await idn('#/gotowosc'); await zrzut(n, '31-gotowosc-lista');
   await idn('#/typ/an/hospital'); t('ćwiczenie jednego typu', (await n.textContent('.ses-g')).includes('0/5')); await idn(''); await zrzut(n, '32-start');
-  await przeglad;
+  for (const w of await przeglad) { szer.push(...w.szer); zleOdp.push(...w.zleOdp); bledy.push(...w.bledy); karty += w.karty; czesci += w.czesci; }
   t(`${ekrany.length} ekranów: brak poziomego przewijania, błędów KaTeX i pustych wartości`, !szer.length, szer.join(' '));
   t('lekcje i fiszki każdego działu do końca', karty === await s.evaluate(() => Object.values(BAZA.lekcje).reduce((n, l) => n + l.f.length, 0)) && czesci > dz.length * 6, `${czesci} kroków lekcji, ${karty} fiszek`);
   t('każda wzorcowa odpowiedź przyjęta w interfejsie', !zleOdp.length, zleOdp.join(' '));
