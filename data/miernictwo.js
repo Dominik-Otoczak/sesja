@@ -1,8 +1,8 @@
-// Miernictwo: zakres z zeszłego roku, niepotwierdzony. Zadania i pytania własne.
+// Miernictwo: pierwsze cztery działy. Reszta w miernictwo2-5. Zadania i pytania własne.
 (() => {
-const r = String.raw, UW = 'Zakres z zeszłego roku, niepotwierdzony. Prowadząca zapowiedziała, że w tym roku będzie inaczej.';
+const r = String.raw;
 const Q = (id, polecenie, opcje, wyjasnienie, n = 1) => ({ id, typ: 'test', poziom: 1, polecenie, opcje, dobre: [...Array(n).keys()], wyjasnienie });
-const D = (id, zrodlo, teoria, metoda, pulapki, zadania) => BAZA.dodajDzial({ id, przedmiot: 'mier', uwaga: UW, zrodlo, teoria, metody: metoda.length ? [{ nazwa: metoda[0], kroki: metoda.slice(1) }] : [], pulapki, zadania });
+const D = (id, zrodlo, teoria, metoda, pulapki, zadania) => BAZA.dodajDzial({ id, przedmiot: 'mier', zrodlo, teoria, metody: metoda.length ? [{ nazwa: metoda[0], kroki: metoda.slice(1) }] : [], pulapki, zadania });
 const op = (x, y, t, pion) => pion ? `<rect x="${x - 9}" y="${y - 24}" width="18" height="48"/><text x="${x + 16}" y="${y + 5}">${t}</text>` : `<rect x="${x - 26}" y="${y - 9}" width="52" height="18"/><text x="${x}" y="${y - 16}" text-anchor="middle">${t}</text>`;
 const zr = (x, y, t) => `<circle cx="${x}" cy="${y}" r="17"/><path d="M${x} ${y + 9}V${y - 9}m-5 6l5-6l5 6"/><text x="${x - 24}" y="${y + 5}" text-anchor="end">${t}</text>`;
 const svg = (w, s, opis) => `<svg viewBox="0 -14 ${w} 170" width="${w}" role="img" aria-label="${opis}">${s}</svg>`;

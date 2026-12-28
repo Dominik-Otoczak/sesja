@@ -105,6 +105,11 @@ const stopien = u => u >= 0.9 ? '5,0' : u >= 0.8 ? '4,5' : u >= 0.7 ? '4,0' : u 
 const REPO = 'https://github.com/frani0k/sesja';
 const zglos = z => `<p class="zglos"><a href="${REPO}/issues/new?title=${encodeURIComponent('Błąd w zadaniu ' + z.id)}&body=${encodeURIComponent('Zadanie: ' + z.id + ' (' + INDEKS[z.id].nazwa + ')\n\nCo jest źle:\n\nJaki wynik jest poprawny:\n')}" target="_blank" rel="noopener">Zgłoś błąd w tym zadaniu</a></p>`;
 
+// Klocki notatki: tekst, l: lista, k: kroki, tab: tabela (pierwszy wiersz to nagłówek), p: przykład, u: uwaga, svg: rysunek
+const blokNotatki = b => typeof b === 'string' ? `<div class="tresc akapit">${tekst(b)}</div>` : b.l ? `<ul class="pulapki">${b.l.map(x => `<li><div>${tekst(x)}</div></li>`).join('')}</ul>`
+  : b.k ? `<ol class="kroki">${b.k.map(x => `<li><div>${tekst(x)}</div></li>`).join('')}</ol>` : b.tab ? `<div class="tabela" tabindex="0"><table><thead><tr>${b.tab[0].map(x => `<th>${tekst(x)}</th>`).join('')}</tr></thead><tbody>${b.tab.slice(1).map(w => `<tr>${w.map(x => `<td>${tekst(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+  : b.p ? `<div class="fiszka tresc"><strong>Przykład.</strong> ${tekst(b.p)}</div>` : b.u ? `<div class="uwaga tresc">${tekst(b.u)}</div>` : `<div class="rys">${b.svg}</div>`;
+
 /* ---------- ekrany ---------- */
 let fraza = ''; // zostaje po powrocie z zadania do wyszukiwarki
 const EKRANY = {
@@ -127,6 +132,7 @@ const EKRANY = {
         ${p.arkusze ? `<p><a href="${esc(p.arkusze)}" target="_blank" rel="noopener">Prawdziwe arkusze na Drive</a>. Zostaw je na próbę od 25 stycznia.</p>` : ''}</details>
       ${p.uwaga ? `<p class="uwaga">${esc(p.uwaga)}</p>` : ''}
       <div class="rzad skroty"><a class="guzik jasny" href="#/teoria/${id}">${IKONY.ksiazka}Cała teoria</a><a class="guzik jasny" href="#/slabe/${id}">${IKONY.cel}Słabe punkty</a><a class="guzik jasny" href="#/fiszki/${id}">${IKONY.karty}Fiszki</a><a class="guzik jasny" href="#/gotowosc/${id}">${IKONY.puchar}Czy zdam?</a></div>
+      ${(BAZA.notatki || {})[id] ? `<div class="rzad skroty"><a class="guzik" href="#/notatki/${id}">${IKONY.ksiazka}Notatki</a><a class="guzik" href="#/zadania/${id}">${IKONY.proba}Zadania</a></div>` : ''}
       ${p.dzialy.map(([d, nazwa], i) => sciezka(d, nazwa, i, akt)).join('')}
       <a class="guzik meta" href="#/proba/${id}">Próbny egzamin</a>`,
       po: () => { const a = $('.wezel.teraz'); if (a && akt && (akt.k || akt.d !== p.dzialy[0][0])) a.scrollIntoView({ block: 'center' }); } };
@@ -147,6 +153,33 @@ const EKRANY = {
     return { nav: 'start', styl: barwa(id), wstecz: '#/przedmiot/' + id, tytul: 'Teoria: ' + p.skrot, html: `<p class="ekran">Wzory, metody i pułapki ze wszystkich działów. ${window.AndroidSesja ? '' : 'Możesz je wydrukować albo zapisać jako PDF.'}</p>${window.AndroidSesja ? '' : '<button class="guzik jasny szeroki ekran" id="drukuj">Drukuj</button>'}
       ${p.dzialy.map(([d, nazwa]) => { const x = BAZA.dzialy[d]; return `<section class="skrot"><h2><a href="#/dzial/${d}">${esc(nazwa)}</a></h2>${x.teoria.map(t => `<div class="fiszka tresc">${tekst(t)}</div>`).join('')}${x.metody.map(m => `<h3>${esc(m.nazwa)}</h3><ol class="kroki">${m.kroki.map(k => `<li><div>${tekst(k)}</div></li>`).join('')}</ol>`).join('')}${x.pulapki.length ? `<h3>Pułapki</h3><ul class="pulapki">${x.pulapki.map(k => `<li><div>${tekst(k)}</div></li>`).join('')}</ul>` : ''}</section>`; }).join('')}`,
       po: () => { const g = $('#drukuj'); if (g) g.onclick = () => window.print(); } };
+  },
+  // Notatki do czytania: spis rozdziałów, a pod numerem cały rozdział
+  notatki(id, nr) {
+    const p = przedmiot(id), N = p && (BAZA.notatki || {})[id]; if (!N) return null;
+    if (!nr) return { nav: 'start', styl: barwa(id), wstecz: '#/przedmiot/' + id, tytul: 'Notatki: ' + p.skrot, html: `<p>Cały materiał z wykładów w skrócie. Najpierw przeczytaj rozdział, potem zrób z niego zadania.</p>
+      <ol class="lista spis">${N.map((r, i) => `<li><a href="#/notatki/${id}/${i + 1}"><b>${i + 1}</b><span class="wz">${esc(r.t)}<small>${esc(r.zr)}</small></span></a></li>`).join('')}</ol>` };
+    const r = N[nr - 1]; if (!r) return null; const i = +nr;
+    return { nav: 'start', styl: barwa(id), wstecz: '#/notatki/' + id, tytul: r.t, html: `<article class="notatka"><p class="drobne">${esc(r.zr)}</p>
+      ${r.naj ? `<section class="naj"><h2>Najważniejsze na kolokwium</h2><ul>${r.naj.map(x => `<li><div>${tekst(x)}</div></li>`).join('')}</ul></section>` : ''}
+      ${r.s.map(([t, ...b]) => `<h2>${tekst(t)}</h2>${b.map(blokNotatki).join('')}`).join('')}</article>
+      ${r.d ? `<div class="rzad skroty ekran"><a class="guzik jasny" href="#/fiszki/${r.d}">${IKONY.karty}Fiszki</a><a class="guzik jasny" href="#/sprawdzian/${r.d}">${IKONY.proba}Sprawdź się</a></div>` : ''}
+      <div class="rzad pary ekran">${i > 1 ? `<a class="guzik jasny" href="#/notatki/${id}/${i - 1}">Poprzedni</a>` : ''}${N[i] ? `<a class="guzik" href="#/notatki/${id}/${i + 1}">Następny</a>` : ''}</div>` };
+  },
+  // Zbiór zadań: grupy, a w grupie zadania z rozwiązaniem ukrytym do kliknięcia
+  zadania(id, nr) {
+    const p = przedmiot(id), G = p && (BAZA.zbior || {})[id]; if (!G) return null;
+    if (!nr) return { nav: 'start', styl: barwa(id), wstecz: '#/przedmiot/' + id, tytul: 'Zadania: ' + p.skrot, html: `<p>Rozwiąż zadanie na kartce, a potem odsłoń pełne rozwiązanie z wyjaśnieniem.</p>
+      <ol class="lista spis">${G.map((g, i) => `<li><a href="#/zadania/${id}/${i + 1}"><b>${i + 1}</b><span class="wz">${esc(g.t)}<small>${esc(g.o)}</small></span><b>${g.z.filter(k => ocena(INDEKS[k].z) === 'umiem').length}/${g.z.length}</b></a></li>`).join('')}</ol>` };
+    const g = G[nr - 1]; if (!g) return null; const i = +nr;
+    return { nav: 'start', styl: barwa(id), wstecz: '#/zadania/' + id, tytul: g.t, html: `<p>${esc(g.o)}</p>${g.m ? `<details class="metoda"><summary>Przypomnij metodę</summary><ol class="kroki">${g.m.map(k => `<li><div>${tekst(k)}</div></li>`).join('')}</ol></details>` : ''}
+      ${g.z.map((k, j) => { const { z } = INDEKS[k]; return `<section class="kartka zad" data-id="${k}"><h2><i class="st ${ocena(z) || ''}"></i>Zadanie ${i}.${j + 1}<small>${['', 'łatwe', 'średnie', 'trudne'][z.poziom]}</small></h2>${trescZadania(z)}
+        ${z.wskazowka ? `<details><summary>Wskazówka</summary><div class="wskazowka tresc">${tekst(z.wskazowka)}</div></details>` : ''}
+        <details class="pelne"><summary>Pokaż pełne rozwiązanie z wyjaśnieniem</summary>${rozwiazanie(z)}<p><strong>Jak Ci poszło?</strong></p><div class="oceny">${[['nie', 'Źle'], ['prawie', 'Prawie'], ['umiem', 'Dobrze']].map(([o, n]) => `<button data-o="${o}" aria-pressed="false">${n}</button>`).join('')}</div></details>
+        <a class="drobne wpisz" href="#/zadanie/${k}">Wpisz wynik i sprawdź w aplikacji</a></section>`; }).join('')}
+      ${G[i] ? `<a class="guzik szeroki" href="#/zadania/${id}/${i + 1}">Następna grupa: ${esc(G[i].t)}</a>` : ''}`,
+      po: () => document.querySelectorAll('.zad').forEach(k => k.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { const o = b.dataset.o;
+        if (!k.dataset.byla) { P.dodajXp(XP[o]); k.dataset.byla = 1; } P.ocen(k.dataset.id, o); k.querySelector('.st').className = 'st ' + o; k.querySelectorAll('[data-o]').forEach(x => x.setAttribute('aria-pressed', x === b)); ostrzez(); })) };
   },
   szukaj() { return { nav: 'start', wstecz: '#/', tytul: 'Szukaj', html: `<input id="fraza" type="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Czego szukasz" placeholder="Temat lub treść zadania"><div id="wyniki" aria-live="polite">${szukaj('')}</div>`,
     po: () => { const f = $('#fraza'); f.value = fraza; const o = () => { fraza = f.value; $('#wyniki').innerHTML = szukaj(fraza); }; f.oninput = o; if (fraza) o(); else f.focus(); } }; },
@@ -268,6 +301,7 @@ function rozwiazanie(z, wybor) {
   if (z.rozwKod) h += kod(z.rozwKod);
   if (z.kroki) h += `<ol class="kroki">${z.kroki.map(k => `<li><div>${tekst(k.t)}</div></li>`).join('')}</ol>`;
   if (z.odpTex) h += `<div class="wynik"><small>Wynik</small><span class="blok">${wzor(z.odpTex, true)}</span></div>`;
+  const wyj = z.wyj || (BAZA.wyj || {})[z.id]; if (wyj) h += `<h3>Wyjaśnienie</h3><div class="tresc">${tekst(wyj)}</div>`;
   if (z.testy) h += testy(z.testy);
   if (z.main) h += `<details><summary>Program do sprawdzenia Twojej funkcji</summary><p>Wklej do edytora swoją funkcję, a pod nią ten program.</p>${kod(z.main)}</details>`;
   return h + zglos(z) + '</div>';
@@ -393,7 +427,7 @@ function zestaw(p) {
   const e = p.egzamin, z = zadaniaPrzedmiotu(p);
   if (e.uklad) return e.uklad.flatMap(([d, ile, pkt]) => losuj(zadaniaDzialu(d)).slice(0, ile).map(x => ({ zadania: [x], pkt })));
   if (e.typy.length) return e.typy.map(t => ({ zadania: z.filter(x => x.typ === t), pkt: 1 })).filter(x => x.zadania.length);
-  const dz = losuj(p.dzialy.map(([d]) => losuj(zadaniaDzialu(d))).filter(t => t.length)), w = []; // równo z działów
+  const dz = losuj(p.dzialy.map(([d]) => losuj(zadaniaDzialu(d).filter(x => !e.tylkoAbcd || x.opcje))).filter(t => t.length)), w = []; // równo z działów
   for (let k = 0; w.length < e.ile && dz.some(t => t[k]); k++) dz.forEach(t => t[k] && w.push({ zadania: [t[k]], pkt: 1 }));
   return w;
 }

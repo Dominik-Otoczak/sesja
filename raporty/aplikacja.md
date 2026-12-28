@@ -3,7 +3,7 @@
 Chromium, 360×740. 2026-12-28. Nie sprawdzano na fizycznym telefonie ani w Safari.
 
 - OK: start: przedmioty i plan (28.12 → 2.02 = 36 dni)
-- OK: każdy dział ma zadania (55 działów, 622 zadań)
+- OK: każdy dział ma zadania (62 działów, 768 zadań)
 - OK: rozwiązanie ukryte przed próbą
 - OK: zły znak odrzucony
 - OK: poprawiony wynik przyjęty w innym zapisie
@@ -26,7 +26,7 @@ Chromium, 360×740. 2026-12-28. Nie sprawdzano na fizycznym telefonie ani w Safa
 - OK: próba prog: 3 zadań, 3 pkt (3 zad., 1,5/3)
 - OK: próba tel: 10 zadań, 10 pkt (10 zad., 0/10)
 - OK: próba ti: 15 zadań, 15 pkt (15 zad., 0/15)
-- OK: próba mier: 11 zadań, 20 pkt (11 zad., 0/20)
+- OK: próba mier: 20 zadań, 20 pkt (20 zad., 0/20)
 - OK: szukanie bez polskich znaków i z nimi
 - OK: szukanie bez wyników
 - OK: słabe punkty: zadanie zrobione źle
@@ -40,6 +40,13 @@ Chromium, 360×740. 2026-12-28. Nie sprawdzano na fizycznym telefonie ani w Safa
 - OK: komputer: menu nie zasłania treści
 - OK: LaTeX: brak klamer odrzucony
 - OK: ABCD: częściowa odpowiedź
+- OK: zbiór: każde zadanie rachunkowe raz, z krokami i wyjaśnieniem (102 zadań )
+- OK: miernictwo: wejście do notatek i zadań
+- OK: zbiór: rozwiązanie ukryte do kliknięcia
+- OK: zbiór: pełne rozwiązanie z wyjaśnieniem
+- OK: zbiór: ocena zapisana, punkty raz (6 pkt)
+- OK: notatki: rozdział z tabelą i najważniejszym
+- OK: notatki: zły numer nie psuje aplikacji
 - OK: start proponuje najpierw lekcję
 - OK: przykład odsłania kroki po jednym
 - OK: pytanie kontrolne: zła odpowiedź z wyjaśnieniem
@@ -53,11 +60,11 @@ Chromium, 360×740. 2026-12-28. Nie sprawdzano na fizycznym telefonie ani w Safa
 - OK: szacunek bez prób nie udaje wyniku
 - OK: szacunek: 70% z prób, reszta z zadań (56%)
 - OK: ćwiczenie jednego typu
-- OK: 936 ekranów: brak poziomego przewijania, błędów KaTeX i pustych wartości
-- OK: lekcje i fiszki każdego działu do końca (549 kroków lekcji, 342 fiszek)
+- OK: 1147 ekranów: brak poziomego przewijania, błędów KaTeX i pustych wartości
+- OK: lekcje i fiszki każdego działu do końca (628 kroków lekcji, 503 fiszek)
 - OK: każda wzorcowa odpowiedź przyjęta w interfejsie
 - OK: offline po pierwszym wczytaniu
 - OK: plik dist/sesja.html działa sam
 - OK: konsola bez błędów
 
-Błędów: 0/57
+Błędów: 0/64

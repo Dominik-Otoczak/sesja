@@ -27,8 +27,8 @@ BAZA.przedmioty = [
     termin: null, planDo: '2027-01-20T12:00', terminOpis: 'kolokwium na przedostatnich zajęciach', poprawa: null, uwaga: 'Forma testu pochodzi z zeszłego roku. Tegoroczne zasady: kolokwium na przedostatnich zajęciach, a ocena to średnia z laboratorium i kolokwium.',
     dzialy: [['ti-podstawy','Podstawy IT'],['ti-latex','LaTeX i Beamer'],['ti-arkusze','Arkusze, Solver, VBA'],['ti-sql','Bazy danych i SQL'],['ti-obliczenia','Obliczenia matematyczne'],['ti-systemy','Systemy operacyjne'],['ti-skrypty','Skrypty: cmd, PowerShell, Bash'],['ti-python','Python'],['ti-bezp','Bezpieczeństwo'],['ti-struktury','Struktury danych i kopiec'],['ti-protokoly','Protokoły sieciowe'],['ti-neuro','Sieci neuronowe']],
     egzamin: { opis: '15 pytań', ile: 15, minuty: null, typy: [] } },
-  { id: 'mier', nazwa: 'Miernictwo', skrot: 'Miernictwo', forma: 'W zeszłym roku: 20 pkt (poprawkowe)',
-    termin: null, planDo: '2027-01-20T12:00', terminOpis: 'sprawdź u prowadzącego', poprawa: null, uwaga: 'Zakres z zeszłego roku, niepotwierdzony.',
-    dzialy: [['mier-dc','Obwody DC'],['mier-bledy','Błędy i zapis wyniku'],['mier-db','Decybele'],['mier-teoria','Teoria: Fourier, TRMS, systemy']],
-    egzamin: { opis: '11 zadań za 20 pkt, w układzie z zeszłego roku', ile: 20, minuty: null, typy: [], uklad: [['mier-dc',5,2],['mier-bledy',2,2],['mier-db',1,3],['mier-teoria',3,1]] } }
+  { id: 'mier', nazwa: 'Miernictwo', skrot: 'Miernictwo', forma: 'Test wielokrotnego wyboru z punktami ujemnymi. W jednym pytaniu najmniej 0 pkt',
+    termin: null, planDo: '2027-01-20T12:00', terminOpis: 'na wykładzie 14, druga godzina', poprawa: null, uwaga: 'Zakres i forma pochodzą z materiałów z lat 2020–2024. Potwierdź je na tegorocznym wykładzie.',
+    dzialy: [['mier-podstawy','Pomiar, metody i skale'],['mier-wzorce','Wzorce i jednostki'],['mier-bledy','Błędy i niepewności'],['mier-db','Decybele'],['mier-dc','Obwody prądu stałego'],['mier-pomiary','Pomiary U, I, R i mostki'],['mier-teoria','Sygnały: średnia, RMS, Fourier'],['mier-przetworniki','Przetworniki A/C i C/A'],['mier-oscyloskop','Oscyloskop, częstotliwość, faza'],['mier-moc','Impedancja i moc'],['mier-systemy','Systemy pomiarowe']],
+    egzamin: { opis: '20 pytań testowych. Liczbę pytań i czas przyjęto, bo materiały ich nie podają', ile: 20, minuty: 45, typy: [], tylkoAbcd: true } }
 ];

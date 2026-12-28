@@ -96,6 +96,13 @@ pre{background:var(--pole);border-radius:14px;padding:14px;overflow-x:auto;font-
 .opcja:hover,.lista a:hover,.przedmioty a:hover,.przypomnij:hover{background:var(--pole)}}
 @media print{#nav,#gora,.ekran{display:none!important}main{padding:0}#app{max-width:none}body{font-size:11px;color:#000;background:#fff}.fiszka{padding:4px 0;margin:0 0 4px;background:none;break-inside:avoid}.kroki li,.pulapki li{margin:0 0 3px;break-inside:avoid}.skrot h2{margin:12px 0 4px;break-after:avoid}.skrot h3{margin:6px 0 2px}}
 
+/* notatki i zbiór zadań */
+.spis{padding:0}.spis small{display:block}.spis a>b:first-child{min-width:22px;color:var(--akc)}
+.notatka{max-width:68ch}.notatka h2{margin-top:32px}.akapit{margin:10px 0}.notatka li{margin:6px 0}
+.naj{background:var(--pole);border-radius:16px;padding:14px 16px;margin:10px 0}.naj h2{margin:0 0 6px}.naj ul{margin:0;padding-left:20px}.naj li>div,.uwaga.tresc,.fiszka.tresc,.akapit{overflow-x:auto;overflow-y:hidden}
+.tabela{overflow-x:auto;margin:12px 0;border:2px solid var(--linia);border-radius:14px}.tabela table{border-collapse:collapse;width:100%;font-size:.88rem}.tabela th,.tabela td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--linia)}.tabela th{background:var(--pole);font-weight:600}.tabela tr:last-child td{border-bottom:0}
+.zad{scroll-margin-top:70px}.zad>h2{display:flex;align-items:center;gap:10px}.zad>h2 small{margin-left:auto;font-weight:400}.zad details{margin:4px 0}.pelne{margin-top:10px!important}.pelne>summary{justify-content:center;text-align:center;padding:10px 14px;border:2px solid var(--linia);border-radius:14px;color:var(--akc)}.pelne[open]>summary{background:var(--pole)}.wpisz{display:inline-flex;align-items:center;min-height:44px}
+
 /* lekcja od zera, fiszki, kroki */
 .od-zera{display:flex;align-items:center;gap:12px;padding:10px 14px;margin:-4px 0 12px;border:2px solid var(--linia);border-radius:16px;color:var(--cichy);text-decoration:none;font-size:.86rem}.od-zera strong{display:block;color:var(--tusz);font-size:.98rem;font-weight:600}.od-zera svg{color:var(--akc)}.od-zera.ok svg{color:var(--ok)}
 .temat{font-size:1.36rem;margin:2px 0 12px;text-wrap:balance}.wyklad{font-size:1.06rem;line-height:1.62;max-width:62ch}

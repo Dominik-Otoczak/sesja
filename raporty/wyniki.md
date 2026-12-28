@@ -297,6 +297,19 @@ Data: 2026-12-28. `tools/weryfikuj.py`, sympy 1.14.0.
 | mier-dc-06 | sympy | 0/2 | OK |
 | mier-dc-07 | sympy | 0/2 | OK |
 | mier-dc-08 | sympy | 0/2 | OK |
+| mier-dc-20 | sympy | 0/4 | OK |
+| mier-dc-21 | sympy | 0/3 | OK |
+| mier-dc-22 | sympy | 0/4 | OK |
+| mier-dc-23 | sympy | 0/3 | OK |
+| mier-dc-24 | sympy | 0/2 | OK |
+| mier-dc-25 | sympy | 0/3 | OK |
+| mier-dc-26 | sympy | 0/4 | OK |
+| mier-dc-27 | sympy | 0/3 | OK |
+| mier-dc-40 | źródło | - | OK |
+| mier-dc-41 | źródło | - | OK |
+| mier-dc-42 | źródło | - | OK |
+| mier-dc-43 | ABCD, policzone | - | OK |
+| mier-dc-44 | źródło | - | OK |
 | mier-dc-09 | sympy | 0/2 | OK |
 | mier-dc-10 | sympy | 0/3 | OK |
 | mier-dc-11 | sympy | 0/2 | OK |
@@ -307,6 +320,22 @@ Data: 2026-12-28. `tools/weryfikuj.py`, sympy 1.14.0.
 | mier-ble-03 | sympy | 0/3 | OK |
 | mier-ble-04 | sympy | 0/1 | OK |
 | mier-ble-05 | sympy | 0/2 | OK |
+| mier-ble-20 | sympy | 0/3 | OK |
+| mier-ble-21 | sympy | 0/3 | OK |
+| mier-ble-22 | sympy | 0/4 | OK |
+| mier-ble-23 | sympy | 0/3 | OK |
+| mier-ble-24 | sympy | 0/4 | OK |
+| mier-ble-25 | sympy | 0/4 | OK |
+| mier-ble-26 | sympy | 0/4 | OK |
+| mier-ble-27 | sympy | 0/2 | OK |
+| mier-ble-28 | sympy | 0/2 | OK |
+| mier-ble-29 | sympy | 0/2 | OK |
+| mier-ble-40 | źródło | - | OK |
+| mier-ble-41 | źródło | - | OK |
+| mier-ble-42 | źródło | - | OK |
+| mier-ble-43 | źródło | - | OK |
+| mier-ble-44 | źródło | - | OK |
+| mier-ble-45 | źródło | - | OK |
 | mier-ble-06 | sympy | 0/2 | OK |
 | mier-ble-07 | sympy | 0/2 | OK |
 | mier-ble-08 | sympy | 0/3 | OK |
@@ -314,6 +343,15 @@ Data: 2026-12-28. `tools/weryfikuj.py`, sympy 1.14.0.
 | mier-db-01 | sympy | 0/3 | OK |
 | mier-db-02 | sympy | 0/2 | OK |
 | mier-db-03 | sympy | 0/2 | OK |
+| mier-db-20 | sympy | 0/3 | OK |
+| mier-db-21 | sympy | 0/3 | OK |
+| mier-db-22 | sympy | 0/2 | OK |
+| mier-db-23 | sympy | 0/3 | OK |
+| mier-db-24 | sympy | 0/3 | OK |
+| mier-db-40 | źródło | - | OK |
+| mier-db-41 | ABCD, policzone | - | OK |
+| mier-db-42 | źródło | - | OK |
+| mier-db-43 | źródło | - | OK |
 | mier-db-04 | sympy | 0/2 | OK |
 | mier-db-05 | sympy | 0/2 | OK |
 | mier-db-06 | sympy | 0/2 | OK |
@@ -332,10 +370,118 @@ Data: 2026-12-28. `tools/weryfikuj.py`, sympy 1.14.0.
 | mier-teo-13 | źródło | - | OK |
 | mier-teo-14 | źródło | - | OK |
 | mier-teo-15 | źródło | - | OK |
+| mier-teo-40 | sympy | 0/2 | OK |
+| mier-teo-41 | sympy | 0/3 | OK |
+| mier-teo-42 | sympy | 0/2 | OK |
+| mier-teo-43 | sympy | 0/3 | OK |
+| mier-teo-44 | sympy | 0/3 | OK |
+| mier-teo-45 | sympy | 0/3 | OK |
+| mier-teo-50 | źródło | - | OK |
+| mier-teo-51 | źródło | - | OK |
+| mier-teo-52 | źródło | - | OK |
+| mier-teo-53 | źródło | - | OK |
+| mier-teo-54 | źródło | - | OK |
+| mier-teo-55 | źródło | - | OK |
 | mier-teo-16 | ABCD, policzone | - | OK |
 | mier-teo-17 | źródło | - | OK |
 | mier-teo-18 | źródło | - | OK |
 | mier-teo-19 | źródło | - | OK |
+| mier-pod-01 | źródło | - | OK |
+| mier-pod-02 | źródło | - | OK |
+| mier-pod-03 | źródło | - | OK |
+| mier-pod-04 | źródło | - | OK |
+| mier-pod-05 | źródło | - | OK |
+| mier-pod-06 | źródło | - | OK |
+| mier-pod-07 | ABCD, policzone | - | OK |
+| mier-pod-08 | źródło | - | OK |
+| mier-pod-09 | źródło | - | OK |
+| mier-pod-10 | źródło | - | OK |
+| mier-pod-11 | źródło | - | OK |
+| mier-pod-20 | sympy | 0/3 | OK |
+| mier-pod-21 | sympy | 0/3 | OK |
+| mier-wzo-01 | źródło | - | OK |
+| mier-wzo-02 | źródło | - | OK |
+| mier-wzo-03 | źródło | - | OK |
+| mier-wzo-04 | źródło | - | OK |
+| mier-wzo-05 | źródło | - | OK |
+| mier-wzo-06 | źródło | - | OK |
+| mier-wzo-07 | źródło | - | OK |
+| mier-wzo-08 | źródło | - | OK |
+| mier-wzo-09 | ABCD, policzone | - | OK |
+| mier-wzo-20 | sympy | 0/3 | OK |
+| mier-wzo-21 | sympy | 0/2 | OK |
+| mier-wzo-22 | sympy | 0/2 | OK |
+| mier-wzo-23 | sympy | 0/2 | OK |
+| mier-pom-01 | sympy | 0/2 | OK |
+| mier-pom-02 | sympy | 0/4 | OK |
+| mier-pom-03 | sympy | 0/2 | OK |
+| mier-pom-04 | sympy | 0/2 | OK |
+| mier-pom-05 | sympy | 0/4 | OK |
+| mier-pom-06 | sympy | 0/2 | OK |
+| mier-pom-07 | sympy | 0/3 | OK |
+| mier-pom-08 | sympy | 0/2 | OK |
+| mier-pom-09 | sympy | 0/2 | OK |
+| mier-pom-10 | sympy | 0/4 | OK |
+| mier-pom-11 | sympy | 0/2 | OK |
+| mier-pom-12 | sympy | 0/2 | OK |
+| mier-pom-13 | sympy | 0/3 | OK |
+| mier-pom-40 | źródło | - | OK |
+| mier-pom-41 | źródło | - | OK |
+| mier-pom-42 | źródło | - | OK |
+| mier-pom-43 | źródło | - | OK |
+| mier-pom-44 | źródło | - | OK |
+| mier-pom-45 | źródło | - | OK |
+| mier-prz-01 | sympy | 0/2 | OK |
+| mier-prz-02 | sympy | 0/2 | OK |
+| mier-prz-03 | sympy | 0/3 | OK |
+| mier-prz-04 | sympy | 0/3 | OK |
+| mier-prz-05 | sympy | 0/2 | OK |
+| mier-prz-06 | sympy | 0/3 | OK |
+| mier-prz-07 | sympy | 0/2 | OK |
+| mier-prz-08 | sympy | 0/2 | OK |
+| mier-prz-40 | ABCD, policzone | - | OK |
+| mier-prz-41 | źródło | - | OK |
+| mier-prz-42 | źródło | - | OK |
+| mier-prz-43 | źródło | - | OK |
+| mier-prz-44 | źródło | - | OK |
+| mier-prz-45 | źródło | - | OK |
+| mier-osc-01 | sympy | 0/3 | OK |
+| mier-osc-02 | sympy | 0/3 | OK |
+| mier-osc-03 | sympy | 0/2 | OK |
+| mier-osc-04 | sympy | 0/2 | OK |
+| mier-osc-05 | sympy | 0/3 | OK |
+| mier-osc-06 | sympy | 0/2 | OK |
+| mier-osc-40 | źródło | - | OK |
+| mier-osc-41 | źródło | - | OK |
+| mier-osc-42 | źródło | - | OK |
+| mier-osc-43 | źródło | - | OK |
+| mier-osc-44 | źródło | - | OK |
+| mier-osc-45 | źródło | - | OK |
+| mier-moc-01 | sympy | 0/2 | OK |
+| mier-moc-02 | sympy | 0/4 | OK |
+| mier-moc-03 | sympy | 0/3 | OK |
+| mier-moc-04 | sympy | 0/4 | OK |
+| mier-moc-05 | sympy | 0/3 | OK |
+| mier-moc-06 | sympy | 0/3 | OK |
+| mier-moc-07 | sympy | 0/2 | OK |
+| mier-moc-08 | sympy | 0/2 | OK |
+| mier-moc-09 | sympy | 0/3 | OK |
+| mier-moc-40 | źródło | - | OK |
+| mier-moc-41 | źródło | - | OK |
+| mier-moc-42 | źródło | - | OK |
+| mier-moc-43 | źródło | - | OK |
+| mier-moc-44 | źródło | - | OK |
+| mier-moc-45 | źródło | - | OK |
+| mier-sys-01 | sympy | 0/2 | OK |
+| mier-sys-02 | sympy | 0/3 | OK |
+| mier-sys-03 | sympy | 0/3 | OK |
+| mier-sys-40 | źródło | - | OK |
+| mier-sys-41 | źródło | - | OK |
+| mier-sys-42 | źródło | - | OK |
+| mier-sys-43 | źródło | - | OK |
+| mier-sys-44 | źródło | - | OK |
+| mier-sys-45 | źródło | - | OK |
+| mier-sys-46 | źródło | - | OK |
 | tel-pod-01 | źródło | - | OK |
 | tel-pod-02 | ABCD, policzone | - | OK |
 | tel-pod-03 | ABCD, policzone | - | OK |
@@ -514,7 +660,7 @@ Data: 2026-12-28. `tools/weryfikuj.py`, sympy 1.14.0.
 | ti-bez-15 | źródło | - | OK |
 | ti-skr-01 | źródło | - | OK |
 | ti-skr-02 | źródło | - | OK |
-| ti-skr-03 | ABCD, policzone | - | OK |
+| ti-skr-03 | ABCD, policzone | - | BŁĄD: klucz powinien być [] |
 | ti-skr-04 | źródło | - | OK |
 | ti-skr-05 | źródło | - | OK |
 | ti-skr-07 | źródło | - | OK |
@@ -568,8 +714,8 @@ Data: 2026-12-28. `tools/weryfikuj.py`, sympy 1.14.0.
 | ti-neu-07 | źródło | - | OK |
 | ti-neu-08 | ABCD, policzone | - | OK |
 
-Razem: 563, błędnych: 0. Policzone w sympy: 373. Pytania ABCD bez obliczeń: 185, ich klucz opiera się na źródle z opisu działu. Zapisy LaTeX: 5.
+Razem: 709, błędnych: 1. Policzone w sympy: 452. Pytania ABCD bez obliczeń: 252, ich klucz opiera się na źródle z opisu działu. Zapisy LaTeX: 5.
 
 Skrypt nie ocenia opisów, wskazówek ani kroków bez pola `spr`/`py`.
 
-Razem lekcji: 55, błędnych: 0. Rachunków z przykładów sprawdzonych w sympy: 70.
+Razem lekcji: 62, błędnych: 0. Rachunków z przykładów sprawdzonych w sympy: 88.
